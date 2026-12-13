@@ -120,6 +120,11 @@
     <string name="pref_key_yeelight_lamps" translatable="false">pref_key_yeelight_lamps</string>
     <string name="pref_key_lifx_lamps" translatable="false">pref_key_lifx_lamps</string>
     <string name="pref_key_govee_lamps" translatable="false">pref_key_govee_lamps</string>
+ <string name="pref_key_tuya_lamps" translatable="false">pref_key_tuya_lamps</string>
+ <string name="pref_key_tuya_segments" translatable="false">pref_key_tuya_segments</string>
+ <string name="pref_key_tuya_cloud_id" translatable="false">pref_key_tuya_cloud_id</string>
+ <string name="pref_key_tuya_cloud_secret" translatable="false">pref_key_tuya_cloud_secret</string>
+ <string name="pref_key_tuya_cloud_region" translatable="false">pref_key_tuya_cloud_region</string>
     <string name="pref_key_z2m_lamps" translatable="false">pref_key_z2m_lamps</string>
     <string name="pref_key_nanoleaf_token" translatable="false">pref_key_nanoleaf_token</string>
 

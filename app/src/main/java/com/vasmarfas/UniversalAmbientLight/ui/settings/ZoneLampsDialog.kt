@@ -72,6 +72,7 @@ internal fun ZoneLampsDialog(
     errorRes: Int = R.string.ha_lamps_error,
     missingRes: Int = R.string.ha_lamps_lamp_missing,
     identify: ((String) -> Unit)? = null,
+    manualEntry: Boolean = false,
 ) {
     val scope = rememberCoroutineScope()
     var loading by remember { mutableStateOf(true) }
@@ -142,9 +143,29 @@ internal fun ZoneLampsDialog(
                     }
                 }
 
-                lights.isEmpty() -> Text(stringResource(R.string.ha_lamps_empty))
+                lights.isEmpty() && !manualEntry -> Text(stringResource(R.string.ha_lamps_empty))
 
                 else -> LazyColumn(modifier = Modifier.heightIn(max = 420.dp)) {
+                    if (manualEntry) {
+                        item {
+                            var showTuyaDialog by remember { mutableStateOf(false) }
+                            TextButton(onClick = { showTuyaDialog = true }) {
+                                Text(stringResource(R.string.tuya_add_lamp))
+                            }
+                            if (showTuyaDialog) {
+                                TuyaLampDialog(
+                                    prefs = prefs,
+                                    onAdd = { id ->
+                                        if (lights.none { it.first == id }) {
+                                            lights = lights + (id to id)
+                                        }
+                                        showTuyaDialog = false
+                                    },
+                                    onDismiss = { showTuyaDialog = false },
+                                )
+                            }
+                        }
+                    }
                     items(lights, key = { it.first }) { (entityId, name) ->
                         LampRow(
                             entityId = entityId,
@@ -349,6 +370,8 @@ internal fun OutputLampsDialog(
 
         OutputType.ZIGBEE2MQTT -> stringResource(R.string.lamps_hint_z2m)
 
+        OutputType.TUYA -> stringResource(R.string.lamps_hint_tuya)
+
         else -> stringResource(R.string.lamps_hint_network)
     }
     ZoneLampsDialog(
@@ -380,6 +403,7 @@ internal fun OutputLampsDialog(
         onDismiss = onDismiss,
         errorRes = R.string.lamps_error,
         missingRes = R.string.lamps_lamp_missing,
+        manualEntry = type == OutputType.TUYA,
         identify = { id ->
             when (type) {
                 OutputType.HUE -> HueClient.flash(

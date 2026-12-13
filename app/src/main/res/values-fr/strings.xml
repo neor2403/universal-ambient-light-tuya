@@ -1,3 +1,784 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <resources>
+  <string-array name="pref_list_capture_source">
+    <item>Écran</item>
+    <item>Caméra</item>
+    <item>Effet (sans capture)</item>
+  </string-array>
+  <string name="pref_title">Réglages</string>
+  <!-- notification button -->
+  <string name="notification_exit_button">Quitter</string>
+  <!-- Network scanner -->
+  <string name="scanner_retry_button">réessayer</string>
+  <string name="scanner_cancel">Annuler</string>
+  <!-- Connection settings -->
+  <string name="pref_group_connection">Connexion</string>
+  <string name="pref_title_host">Hôte</string>
+  <string name="pref_title_port">Port</string>
+  <string name="pref_title_led_start_corner">Coin de départ des LED</string>
+  <string name="pref_title_led_direction">Sens des LED</string>
+  <string name="pref_title_led_layout">Disposition des LED</string>
+  <string name="pref_summary_led_layout">Voir et modifier la disposition des LED à l’écran</string>
+  <string name="led_layout_top_count_label">Nombre de LED en haut</string>
+  <string name="led_layout_right_count_label">Nombre de LED à droite</string>
+  <string name="led_layout_bottom_count_label">Nombre de LED en bas</string>
+  <string name="led_layout_left_count_label">Nombre de LED à gauche</string>
+  <string name="led_layout_total_leds">Total de LED : %1$d</string>
+  <string name="led_layout_active_sides">Côtés actifs</string>
+  <string name="led_layout_side_top">Haut</string>
+  <string name="led_layout_side_right">Droite</string>
+  <string name="led_layout_side_bottom">Bas</string>
+  <string name="led_layout_side_left">Gauche</string>
+  <string name="led_layout_bottom_gap_label">Espace en bas (pour une barre de son)</string>
+  <string name="led_layout_capture_margin_label">Marge de capture (%)</string>
+  <string name="led_layout_capture_margin_top_label">Marge de capture en haut (%)</string>
+  <string name="led_layout_capture_margin_top_help">0–90 %. Décalage du bord supérieur par rapport à l’écran.</string>
+  <string name="led_layout_capture_margin_right_label">Marge de capture à droite (%)</string>
+  <string name="led_layout_capture_margin_right_help">0–90 %. Décalage du bord droit par rapport à l’écran.</string>
+  <string name="led_layout_capture_margin_bottom_label">Marge de capture en bas (%)</string>
+  <string name="led_layout_capture_margin_bottom_help">0–90 %. Décalage du bord inférieur par rapport à l’écran.</string>
+  <string name="led_layout_capture_margin_left_label">Marge de capture à gauche (%)</string>
+  <string name="led_layout_capture_margin_left_help">0–90 %. Décalage du bord gauche par rapport à l’écran.</string>
+  <string name="led_layout_offset_label">Décalage des LED (pas le long du périmètre)</string>
+  <string name="led_layout_offset_help">Positif : dans le sens de la disposition, négatif : l’inverse.</string>
+  <string name="led_layout_scan_depth_label">Profondeur d’analyse (%)</string>
+  <string name="led_layout_scan_depth_help">Profondeur de la zone dont la couleur est moyennée (1-50 %).</string>
+  <string name="led_layout_legend_title">Légende :</string>
+  <string name="led_layout_legend_first_led">LED nº1 (première)</string>
+  <string name="led_layout_legend_active_leds">LED actives</string>
+  <string name="led_layout_legend_disabled_leds">LED désactivées</string>
+  <string name="led_layout_legend_screen">Écran</string>
+  <string name="led_side_mode_on">Activé</string>
+  <string name="led_side_mode_off">Désactivé</string>
+  <string name="led_side_mode_none">Aucun</string>
+  <string name="led_direction_clockwise">Sens horaire</string>
+  <string name="led_direction_counterclockwise">Sens antihoraire</string>
+  <string name="led_corner_top_left">En haut à gauche</string>
+  <string name="led_corner_top_right">En haut à droite</string>
+  <string name="led_corner_bottom_right">En bas à droite</string>
+  <string name="led_corner_bottom_left">En bas à gauche</string>
+  <string name="action_back">Retour</string>
+  <string name="action_ok">OK</string>
+  <string name="action_cancel">Annuler</string>
+  <string name="action_close">Fermer</string>
+  <string name="action_copy">Copier</string>
+  <string name="action_reset">Réinitialiser</string>
+  <string name="home_effects">Effets</string>
+  <string name="home_toggle_power">Allumer / éteindre</string>
+  <string name="home_settings">Réglages</string>
+  <string name="unit_ms">%1$d ms</string>
+  <string name="debug_info_title">Infos de débogage</string>
+  <string name="debug_info_copied">Copié dans le presse-papiers</string>
+  <string name="pref_category_debug">Débogage</string>
+  <string name="pref_title_device_info">Infos de l’appareil</string>
+  <string name="pref_summary_device_info">Afficher les informations de l’appareil pour le débogage</string>
+  <string name="rating_stars_desc">%1$d étoiles</string>
+  <string name="usb_service_unavailable">Le service USB n’est pas disponible sur cet appareil</string>
+  <string name="usb_no_serial_devices">Aucun appareil série USB trouvé. Branchez l’appareil en USB OTG</string>
+  <string name="usb_permission_denied_toast">Autorisation USB refusée. Veuillez autoriser l’accès USB.</string>
+  <string name="usb_permission_prompt">Confirmer l’accès à l’appareil USB</string>
+  <string name="usb_permission_no_dialog">Le système n’a pas affiché la demande d’accès USB, sans laquelle l’app ne peut pas ouvrir le contrôleur. C’est une limitation du firmware : utilisez plutôt un contrôleur réseau comme WLED</string>
+  <string name="pref_title_priority">Priorité des messages</string>
+  <string name="pref_title_reconnect">Reconnexion</string>
+  <string name="pref_title_reconnect_delay">Délai de reconnexion</string>
+  <string name="pref_title_standby_keepalive">Continuer en veille</string>
+  <string name="pref_summary_standby_keepalive">Continuer d’envoyer aux LED pendant que l’écran est éteint. Désactivé, l’app éteint les LED et reste silencieuse en veille, puis reprend à l’allumage de l’écran</string>
+  <!-- Capture source -->
+  <string name="pref_title_capture_source">Source de capture</string>
+  <string name="pref_title_camera_setup">Réglage des coins de la caméra</string>
+  <string name="pref_summary_camera_setup">Ajustez les 4 coins pour qu’ils correspondent à l’écran de la TV dans la vue caméra</string>
+  <string name="camera_setup_title">Réglage caméra</string>
+  <string name="camera_setup_instruction">Faites glisser les 4 coins sur les bords de l’écran</string>
+  <string name="camera_auto_frame_button">Trouver la TV</string>
+  <string name="camera_auto_frame_not_found">Écran non trouvé - coins inchangés</string>
+  <string name="camera_auto_frame_too_dark">Trop sombre pour trouver l’écran - allumez la TV et réessayez</string>
+  <string name="camera_auto_frame_no_screen">Rien qui ressemble à un écran dans l’image - pointez la caméra vers la TV</string>
+  <string name="camera_auto_frame_no_frames">La caméra n’a livré aucune image</string>
+  <string name="camera_setup_save">Enregistrer</string>
+  <string name="camera_setup_reset">Réinitialiser</string>
+  <string name="camera_permission_required">La permission caméra est nécessaire pour le mode capture caméra</string>
+  <string name="camera_grant_permission">Accorder la permission</string>
+  <string name="camera_capturing_status">Capture caméra en cours…</string>
+  <string name="pref_title_camera_id">Caméra</string>
+  <string name="camera_choice_auto_now">Automatique : %1$s</string>
+  <string name="camera_choice_auto_none">Automatique : aucune caméra trouvée</string>
+  <string name="camera_facing_external">Caméra externe ou capture HDMI</string>
+  <string name="camera_facing_back">Caméra arrière</string>
+  <string name="camera_facing_front">Caméra avant</string>
+  <string name="camera_facing_unknown">Caméra</string>
+  <string name="camera_entry">%1$s (id %2$s)</string>
+  <string name="camera_entry_fov">%1$s, %2$d° (id %3$s)</string>
+  <string name="camera_entry_missing">Caméra id %1$s (non connectée)</string>
+  <string name="camera_bound_info">%1$s, %2$dx%3$d</string>
+  <string name="pref_title_camera_full_frame">Image entière (capture HDMI)</string>
+  <string name="pref_summary_camera_full_frame">Toute l’image de la caméra va aux LED, sans coins ni correction de perspective. Pour une capture HDMI ou une caméra qui ne voit que l’écran.</string>
+  <string name="pref_title_camera_preview">Aperçu caméra</string>
+  <string name="pref_summary_camera_preview">Vérifier l’image et changer de caméra</string>
+  <string name="camera_full_frame_instruction">Toute l’image va aux LED, les coins ne servent pas</string>
+  <string name="camera_external_hint">C’est une caméra externe. Si c’est une capture HDMI, activez « Image entière » dans le menu caméra.</string>
+  <string name="camera_choose">Choisir la caméra</string>
+  <!-- Capture Method -->
+  <string name="pref_title_capture_method">Méthode de capture</string>
+  <string-array name="pref_list_capture_method">
+    <item>MediaProjection (standard)</item>
+    <item>Scrcpy (ADB, ~30 ms) ★★★★★</item>
+    <item>Flux ADB (H.264, ~50 ms)</item>
+    <item>Screencap (shell / ADB)</item>
+    <item>Screencap (root)</item>
+    <item>ADB (capture d’écran, ~200 ms)</item>
+    <item>Accessibilité (Android 11+)</item>
+    <item>Capture matérielle MTK (root)</item>
+    <item>Capture matérielle MStar VSS (root)</item>
+  </string-array>
+  <string name="pref_title_adb_port">Port ADB</string>
+  <string name="pref_btn_adb_pair">Tester la connexion ADB</string>
+  <string name="pref_summary_adb_pair">Vérifier la connexion et autoriser la clé sur la TV</string>
+  <string name="adb_pair_title">Autorisation ADB</string>
+  <string name="adb_pair_instruction">À la première connexion, la TV affichera une boîte « Autoriser le débogage sans fil ? » - appuyez sur Autoriser sur l’écran de la TV. Vérifiez que le débogage sans fil est activé dans les options pour développeurs.</string>
+  <string name="error_adb_pairing_required">Appairage ADB requis. Ouvrez Réglages → Méthode de capture → Tester la connexion ADB → Associer avec un code.</string>
+  <string name="adb_pair_code_title">Associer avec un code (Android 11+, une fois)</string>
+  <string name="adb_pair_code_hint">Code d’appairage à 6 chiffres</string>
+  <string name="adb_pair_port_hint">Port d’appairage (affiché sur cet écran)</string>
+  <string name="adb_pair_code_instruction">Solution manuelle : ouvrez Débogage sans fil → « Associer l’appareil avec un code d’association » et saisissez le PORT et le CODE à 6 chiffres affichés. Le bouton automatique ci-dessus est plus simple - il lit le code lui-même et associe sans quitter cet écran.</string>
+  <string name="adb_autopair_btn">Associer automatiquement (Accessibilité)</string>
+  <string name="adb_autopair_waiting">Activez le débogage sans fil si besoin - l’app l’ouvrira, lira le code et s’associera toute seule.</string>
+  <string name="adb_autopair_need_accessibility">Activez l’accessibilité pour cette app sur l’écran suivant, puis appuyez à nouveau sur « Associer automatiquement ».</string>
+  <string name="adb_enable_accessibility_toast">Trouvez « %1$s » dans la liste, ouvrez-le et activez-le - puis revenez et appuyez sur « Associer automatiquement ».</string>
+  <string name="adb_autopair_consent_title">Appairage automatique - veuillez confirmer</string>
+  <string name="adb_autopair_consent_text">Pour capturer l’écran, l’app se connecte à l’ADB de cet appareil via localhost (127.0.0.1). Avec votre permission, elle va : ouvrir le débogage sans fil, lire le code d’appairage à 6 chiffres affiché à l’aide du service d’accessibilité, et appuyer pour vous sur l’option « Associer l’appareil avec un code d’association ». Elle se connecte uniquement en local, ne modifie aucun autre réglage et n’envoie rien à l’extérieur. Continuer ?</string>
+  <string name="adb_autopair_consent_continue">Continuer</string>
+  <string name="adb_autopair_timeout">Délai dépassé. Vérifiez que le débogage sans fil est ACTIVÉ, puis appuyez à nouveau sur « Associer automatiquement ».</string>
+  <string name="adb_pair_manual_label">Saisir manuellement</string>
+  <string name="adb_pair_btn">Associer</string>
+  <string name="adb_pairing">Appairage…</string>
+  <string name="adb_pair_success">Associé ! Appuyez maintenant sur Tester la connexion ADB.</string>
+  <string name="adb_pair_failed">Échec de l’appairage : %1$s</string>
+  <string name="adb_test_success">Connecté ! Clé ADB autorisée.</string>
+  <string name="adb_test_failed">Échec de la connexion : %s\n\nVérifiez que le débogage sans fil est activé et acceptez la boîte de dialogue sur la TV.</string>
+  <string name="adb_status_label">Options développeur : %1$s\nADB : %2$s</string>
+  <string name="adb_legacy_title">Android 10 et antérieur</string>
+  <string name="adb_legacy_btn">Connecter (ancien mode, sans appairage)</string>
+  <string name="adb_status_on">ACTIVÉ</string>
+  <string name="adb_status_off">DÉSACTIVÉ</string>
+  <string name="adb_btn_open_dev_options">Ouvrir les options pour développeurs</string>
+  <string name="adb_btn_how_to_enable_dev_options">Comment activer les options pour développeurs</string>
+  <string name="adb_btn_open_wireless_debug">Ouvrir le débogage sans fil</string>
+  <string name="adb_toast_dev_options_help">Activez d’abord les options pour développeurs : Réglages → À propos → appuyez 7 fois sur Numéro de build</string>
+  <string name="adb_toast_cannot_open_dev">Impossible d’ouvrir les options pour développeurs sur cet appareil</string>
+  <string name="adb_toast_cannot_open_wireless">Impossible d’ouvrir le débogage sans fil sur cet appareil</string>
+
+  <!-- Capturing settings -->
+  <string name="pref_group_capturing">Capture</string>
+  <string name="pref_title_framerate">Fréquence de capture</string>
+  <string name="pref_title_capture_quality">Qualité de capture</string>
+  <string name="pref_title_color_brightness">Luminosité</string>
+  <string name="pref_title_color_contrast">Contraste</string>
+  <string name="pref_title_color_black_level">Niveau de noir</string>
+  <string name="pref_title_color_white_level">Niveau de blanc</string>
+  <string name="pref_title_color_saturation">Saturation</string>
+  <string name="pref_title_color_processing_enabled">Traitement des couleurs</string>
+  <string name="pref_group_color_per_channel">Correction par canal (R/V/B)</string>
+  <string name="pref_title_color_brightness_r">Luminosité rouge</string>
+  <string name="pref_title_color_brightness_g">Luminosité verte</string>
+  <string name="pref_title_color_brightness_b">Luminosité bleue</string>
+  <string name="pref_title_color_gamma_r">Gamma rouge</string>
+  <string name="pref_title_color_gamma_g">Gamma vert</string>
+  <string name="pref_summary_color_gamma">Un gamma inférieur à 100 % assombrit les tons moyens : les couleurs deviennent plus riches et le gris foncé, y compris les barres noires d’une vidéo, cesse de luire. 45 % équivaut à un gamma 2.2, un bon point de départ pour une bande LED aux couleurs délavées. Au-dessus de 100 %, les tons moyens s’éclaircissent.</string>
+  <string name="pref_title_color_gamma_b">Gamma bleu</string>
+  <string name="pref_color_preview_title">Aperçu (après traitement des couleurs)</string>
+  <string name="pref_color_preview_hint">Reflète ce qui sera envoyé à la bande LED. Les animations de l’écran d’accueil n’utilisent PAS ces réglages.</string>
+  <string name="pref_group_border_detection">Détection des barres noires (letterbox)</string>
+  <string name="pref_title_border_detection_enabled">Détecter automatiquement le letterbox</string>
+  <string name="pref_summary_border_detection_enabled">Ignorer les barres noires autour de l’image (fonctionne pour les contenus 16:9, 1.85:1, 2.39:1). Désactivé par défaut.</string>
+  <string name="pref_title_border_threshold">Seuil de noir (RVB 0–64)</string>
+  <string name="pref_title_border_check_interval">Intervalle de détection (images)</string>
+  <string name="pref_title_border_ignore_subtitles">Ignorer les sous-titres dans la barre du bas</string>
+  <string name="pref_summary_border_ignore_subtitles">Prend la hauteur de la barre depuis le bord supérieur et ne vérifie que les coins en bas, pour que les sous-titres dans la barre ne réduisent pas le recadrage. Les scènes sombres gardent le recadrage. Les sous-titres sur l’image atteignent toujours les LED.</string>
+  <string name="pref_group_tv_backlight">Rétroéclairage de la TV</string>
+  <string name="pref_title_backlight_follow_enabled">Suivre le rétroéclairage de la TV</string>
+  <string name="pref_summary_backlight_follow_enabled">La bande s’assombrit avec le réglage Rétroéclairage de la TV : un rétroéclairage à 50 donne la moitié de la luminosité. Le capteur de lumière ambiante et le local dimming ne sont pas pris en compte.</string>
+  <string name="pref_title_backlight_follow_min">Luminosité minimale</string>
+  <string name="pref_group_camera_idle">Mode veille caméra</string>
+  <string name="pref_title_camera_idle_enabled">Activer le mode veille</string>
+  <string name="pref_summary_camera_idle_enabled">La capture caméra ne reçoit aucun signal de veille de la TV, donc un écran éteint continue d’envoyer du bruit du capteur à la bande. Une fois activé, les LED s’éteignent quand l’image devient noire, et l’envoi des images reprend quand elle revient. Désactivé par défaut.</string>
+  <string name="pref_title_camera_idle_timeout">Délai de veille (secondes)</string>
+  <string name="pref_title_camera_idle_dark_level">Seuil d’écran noir (0–96)</string>
+  <string name="pref_title_camera_idle_motion_level">Seuil de sensibilité au mouvement (1–64)</string>
+  <string name="pref_title_camera_idle_static">Veille sur image fixe</string>
+  <string name="pref_summary_camera_idle_static">Une fois activé, l’envoi s’interrompt aussi quand l’image ne change plus (vidéo en pause, menu fixe) ; la bande garde ses dernières couleurs. Désactivé par défaut, car une longue scène fixe figerait les couleurs de la bande.</string>
+  <string name="unit_rgb">RVB</string>
+  <string name="unit_frames">images</string>
+  <string-array name="pref_list_capture_quality">
+    <item>Faible (64 px)</item>
+    <item>Moyenne (128 px)</item>
+    <item>Élevée (256 px)</item>
+    <item>Ultra (512 px)</item>
+    <item>720p (instable)</item>
+    <item>1080p (instable)</item>
+    <item>1440p (instable)</item>
+    <item>2160p (instable)</item>
+  </string-array>
+  <!-- General settings -->
+  <string name="pref_group_general">Général</string>
+  <string name="pref_title_boot">Démarrer au boot</string>
+  <string name="pref_title_language">Langue</string>
+  <string name="pref_title_reset_picture">Réinitialiser les réglages d’image</string>
+  <string name="pref_summary_reset_picture">La fréquence et la qualité de capture, la correction des couleurs, le lissage et le recadrage des barres noires reviennent à leurs valeurs par défaut. La connexion, la disposition des LED et la calibration caméra restent inchangées</string>
+  <string name="pref_title_backup_save">Sauvegarder les réglages dans un fichier</string>
+  <string name="pref_summary_backup_save">Tous les réglages sauf l’appairage avec le téléphone. Les jetons et mots de passe de vos lampes sont stockés en clair dans le fichier</string>
+  <string name="pref_title_backup_restore">Restaurer les réglages depuis un fichier</string>
+  <string name="pref_summary_backup_restore">Remplace tous les réglages actuels. Sur une TV il faut un gestionnaire de fichiers, ou passez par la télécommande du téléphone</string>
+  <string name="backup_saved">Réglages enregistrés : %1$s</string>
+  <string name="backup_save_failed">Impossible d’enregistrer le fichier</string>
+  <string name="backup_restored">Réglages restaurés</string>
+  <string name="backup_restored_without_method">Réglages restaurés. La méthode de capture du fichier n’est pas disponible ici, celle en cours est conservée</string>
+  <string name="backup_read_failed">Impossible de lire les réglages de ce fichier</string>
+  <string name="backup_no_picker">Aucun gestionnaire de fichiers trouvé sur cet appareil</string>
+
+  <string name="error_empty_host">L’adresse du serveur n’est pas définie. Ouvrez Réglages → Connexion → Hôte et saisissez l’IP de votre appareil Hyperion/HyperHDR/WLED, ou utilisez Scanner le réseau</string>
+  <string name="error_empty_port">Le port n’est pas défini. Ouvrez Réglages → Connexion → Port (19400 pour Hyperion, 4048 pour WLED/DDP)</string>
+  <string name="error_invalid_port">Port invalide : %1$d. Il doit être compris entre 1 et 65535</string>
+  <string name="setup_required_title">Configuration requise</string>
+  <string name="setup_required_open_settings">Ouvrir les réglages</string>
+  <string name="setup_required_cancel">Annuler</string>
+  <string name="error_invalid_led_counts">Le nombre total de LED est 0 - réglez le nombre de LED par côté dans Réglages → Disposition des LED</string>
+  <string name="error_server_unreachable">Impossible de se connecter au serveur Hyperion. Vérifiez vos réglages et que Hyperion est démarré</string>
+  <string name="error_adalight_unreachable">Impossible de se connecter à l’appareil Adalight. Vérifiez : 1) l’appareil est branché via un câble USB OTG, 2) l’autorisation USB est accordée quand demandée, 3) le bon débit est réglé dans les réglages</string>
+  <string name="error_connection_lost">La connexion au serveur Hyperion a été perdue, arrêt de la capture</string>
+  <string name="error_adalight_connection_lost">La connexion à l’appareil Adalight a été perdue, arrêt de la capture</string>
+  <string name="error_media_projection_denied">L’autorisation d’enregistrement d’écran a été refusée. Accordez-la quand elle est demandée</string>
+  <string name="error_screen_recording_not_available">L’enregistrement d’écran n’est pas disponible sur cet appareil</string>
+  <string name="url_dialog_title">Ouvrir le lien</string>
+  <string name="url_dialog_message">Scannez le QR code ou copiez le lien ci-dessous pour l’ouvrir dans un navigateur :</string>
+  <string name="url_dialog_qr_description">QR code du lien</string>
+  <string name="url_dialog_open_link">Ouvrir le lien</string>
+  <string name="notification_channel_label">Notifications d’Universal Ambient Light</string>
+  <string name="notification_description">Capture de l’écran en cours</string>
+  <string name="pref_title_use_avg_color">Envoyer la couleur moyenne de l’écran</string>
+  <string name="pref_title_adalight_baudrate">Débit Adalight</string>
+  <string name="pref_title_wled_color_order">Ordre des couleurs WLED</string>
+  <string name="pref_group_smoothing">Lissage</string>
+  <string name="pref_title_smoothing_enabled">Activer le lissage</string>
+  <string name="pref_title_smoothing_preset">Préréglage de lissage</string>
+  <string-array name="pref_list_smoothing_preset">
+    <item>Désactivé</item>
+    <item>Réactif</item>
+    <item>Équilibré</item>
+    <item>Doux</item>
+  </string-array>
+  <string name="pref_title_settling_time">Temps de stabilisation (ms)</string>
+  <string name="pref_title_output_delay">Délai de sortie (ms)</string>
+  <string name="pref_title_update_frequency">Fréquence de mise à jour</string>
+  <!-- WLED advanced settings -->
+  <string name="pref_title_wled_protocol">Protocole WLED</string>
+  <string-array name="pref_list_wled_protocol">
+    <item>UDP brut (port 19446)</item>
+    <item>DDP (port 4048)</item>
+  </string-array>
+  <string name="pref_title_wled_rgbw">WLED RGBW</string>
+  <string name="pref_summary_wled_rgbw_raw">Ignoré sur le port 19446 : il n’a pas de canal blanc. Utilisez DDP pour les bandes RGBW</string>
+  <string name="pref_summary_wled_rgbw_white_mode">Nécessite une bande RGBW dans WLED avec le calcul du blanc réglé sur Manual only ou Dual - les modes auto recalculent le blanc et le laissent éteint</string>
+  <string name="pref_title_wled_brightness">Luminosité WLED</string>
+  <string name="pref_summary_wled_brightness_max">255 - les couleurs sont envoyées telles quelles</string>
+  <!-- Home Assistant -->
+  <string name="pref_title_ha_token">Jeton d’accès</string>
+  <string name="pref_summary_ha_token_empty">Jeton de longue durée depuis votre profil Home Assistant → Sécurité</string>
+  <string name="pref_summary_ha_token_set">Jeton enregistré</string>
+  <string name="pref_title_ha_lamps">Lampes et zones</string>
+  <string name="pref_summary_ha_lamps_empty">Aucune lampe configurée</string>
+  <string name="pref_summary_ha_lamps_count">Lampes configurées : %1$d</string>
+  <string name="pref_title_ha_update_interval">Fréquence de mise à jour</string>
+  <string-array name="pref_list_ha_update_interval">
+    <item>10 par seconde (100 ms)</item>
+    <item>150 ms</item>
+    <item>4 par seconde (250 ms)</item>
+    <item>2 par seconde (500 ms)</item>
+    <item>1 par seconde</item>
+    <item>Toutes les 2 secondes</item>
+    <item>Toutes les 5 secondes</item>
+  </string-array>
+  <string name="pref_title_ha_change_threshold">Seuil de changement de couleur</string>
+  <string name="pref_summary_ha_change_threshold">0–255. Une mise à jour n’est envoyée que si la couleur de la zone change d’au moins cette valeur</string>
+  <string name="pref_title_ha_transition">Transition</string>
+  <string-array name="pref_list_ha_transition">
+    <item>Désactivé</item>
+    <item>150 ms</item>
+    <item>300 ms</item>
+    <item>500 ms</item>
+    <item>1 seconde</item>
+    <item>2 secondes</item>
+  </string-array>
+  <string name="pref_title_ha_brightness_mode">Luminosité</string>
+  <string-array name="pref_list_ha_brightness_mode">
+    <item>Suit l’image</item>
+    <item>Ne pas changer</item>
+  </string-array>
+  <string name="pref_title_ha_brightness">Limite de luminosité</string>
+  <string name="pref_summary_ha_brightness_max">255 - luminosité maximale des lampes</string>
+  <string name="pref_title_ha_dark_off">Éteindre sur scènes sombres</string>
+  <string name="pref_summary_ha_dark_off">Les lampes s’éteignent quand la zone devient plus sombre que le seuil et reviennent avec l’image</string>
+  <string name="pref_title_ha_dark_threshold">Seuil d’obscurité</string>
+  <string name="pref_title_ha_turn_off_lights">Éteindre les lampes à l’arrêt</string>
+  <string name="pref_summary_ha_turn_off_lights">Éteint les lampes quand la capture s’arrête ou que l’écran s’éteint. Désactivé, elles restent sur la dernière couleur lumineuse</string>
+  <string name="ha_lamps_dialog_title">Lampes Home Assistant</string>
+  <string name="ha_lamps_loading">Chargement des lampes…</string>
+  <string name="ha_lamps_error">Impossible de joindre Home Assistant : %1$s</string>
+  <string name="ha_lamps_empty">Aucune lampe trouvée</string>
+  <string name="ha_lamps_hint">Réglez d’abord l’hôte et le jeton d’accès, puis choisissez une zone pour chaque lampe</string>
+  <string name="ha_zone_none">Non utilisée</string>
+  <string name="ha_zone_average">Couleur moyenne de l’écran</string>
+  <string name="ha_zone_left">Bord gauche</string>
+  <string name="ha_zone_right">Bord droit</string>
+  <string name="ha_zone_top">Bord supérieur</string>
+  <string name="ha_zone_bottom">Bord inférieur</string>
+  <string name="ha_zone_top_left">Coin supérieur gauche</string>
+  <string name="ha_zone_top_right">Coin supérieur droit</string>
+  <string name="ha_zone_bottom_left">Coin inférieur gauche</string>
+  <string name="ha_zone_bottom_right">Coin inférieur droit</string>
+  <string name="ha_lamps_lamp_missing">Non vue sur ce Home Assistant en ce moment</string>
+  <string name="action_save">Enregistrer</string>
+  <string name="error_ha_token_missing">Le jeton d’accès Home Assistant n’est pas défini. Ouvrez Réglages → Connexion → Jeton d’accès</string>
+  <string name="error_ha_no_lamps">Aucune lampe Home Assistant n’est affectée à une zone. Ouvrez Réglages → Connexion → Lampes et zones</string>
+
+  <!-- App Specific Strings -->
+  <string name="toggle_activity_label">Universal Ambient Light (bascule)</string>
+  <string name="status_grabber_running">Le service d’ambiance lumineuse est en cours</string>
+  <string name="help">Aide</string>
+  <string name="support_project">Soutenir le projet</string>
+  <string name="help_title">Comment utiliser</string>
+  <string name="help_message">Avant d’utiliser cette app, configurez votre contrôleur LED :\n\n• WLED : configurez le firmware WLED sur votre ESP8266/ESP32\n• Adalight : branchez un Arduino avec le firmware Adalight en USB\n• Hyperion : installez et configurez un serveur Hyperion\n\nPour des instructions détaillées, consultez le dépôt GitHub.</string>
+  <string name="help_open_github">Ouvrir GitHub</string>
+  <string name="help_open_chat">Chat Telegram</string>
+  <string name="help_close">Fermer</string>
+  <string name="support_project_title">Soutenir le projet</string>
+  <string name="support_project_message">Merci de votre intérêt pour ce projet !\n\nVous pouvez soutenir son développement via :\n• Boosty\n• Crypto (TON)\n• Laisser un avis sur Google Play\n\nAppuyez ci-dessous pour voir toutes les options.</string>
+  <string name="support_open_details">Voir les détails</string>
+  <string name="report_issue">Signaler un problème</string>
+  <string name="leave_review">Laisser un avis</string>
+  <string name="rating_dialog_title">Notez Universal Ambient Light</string>
+  <string name="rating_dialog_message">Comment évalueriez-vous votre expérience ?</string>
+  <string name="rating_dialog_low_rating_title">Nous sommes navrés de l’apprendre</string>
+  <string name="rating_dialog_low_rating_message">Si vous avez rencontré des problèmes, signalez-les sur GitHub. Vos retours nous aident à améliorer l’app.</string>
+  <string name="rating_dialog_report_issue">Signaler un problème</string>
+  <string name="rating_dialog_cancel">Annuler</string>
+  <string name="accessibility_service_description">Permet à Universal Ambient Light de capturer l’écran pour l’éclairage d’ambiance et d’appuyer sur les boutons de la TV depuis un téléphone appairé.</string>
+  <string name="accessibility_enable_prompt">Veuillez activer le service d’accessibilité pour Universal Ambient Light</string>
+  <string name="accessibility_disclosure_title">Permission d’accessibilité requise</string>
+  <string name="accessibility_disclosure_message">Cette app utilise l’API AccessibilityService pour capturer le contenu de l’écran. C’est nécessaire pour analyser les couleurs à l’écran et les synchroniser en temps réel avec vos lumières (Ambilight).\n\nLes données d’écran sont traitées localement sur votre appareil, jamais enregistrées et jamais transmises à des serveurs tiers.\n\nSi vous n’êtes pas d’accord, vous ne pouvez pas utiliser ce mode de capture.</string>
+  <string name="accessibility_disclosure_button_deny">Refuser</string>
+  <string name="accessibility_disclosure_button_accept">Accepter et continuer</string>
+  <!-- Remote control, autostart, TV controls -->
+  <string name="number_input_range">De %1$d à %2$d</string>
+  <string name="action_decrease">Diminuer</string>
+  <string name="action_increase">Augmenter</string>
+  <string name="home_status_error">L’éclairage est éteint à cause d’une erreur</string>
+  <string name="home_status_starting">Démarrage…</string>
+  <string name="home_status_stopped">L’éclairage est éteint</string>
+  <string name="home_target_no_host">adresse non définie</string>
+  <string name="pref_summary_boot">Rallume l’éclairage après le démarrage de la TV, une sortie de veille ou une mise à jour de l’app, s’il était allumé avant</string>
+  <string name="autostart_permissions_ok">Accordées : l’éclairage revient tout seul, sans boîte de dialogue</string>
+  <string name="autostart_permissions_missing">Non accordées : après la veille, la TV peut demander de confirmer la capture d’écran. Ouvrez pour les accorder via ADB</string>
+  <string name="adb_grant_title">Permissions de démarrage automatique</string>
+  <string name="adb_grant_description">Utilise ADB une fois pour autoriser la capture d’écran sans dialogue de confirmation, les fenêtres par-dessus les autres apps et le travail en arrière-plan sans restriction. Sans elles, Android 10+ ne peut pas rallumer l’éclairage tout seul après une veille ou un redémarrage. L’accès à l’usage vient avec : l’éclairage sait ainsi quelle app est à l’écran et applique le délai par app.</string>
+  <string name="adb_grant_btn">Accorder via ADB</string>
+  <string name="adb_grant_success">Fait : capture d’écran sans confirmation, fenêtres par-dessus les autres apps et travail en arrière-plan autorisés.</string>
+  <string name="adb_grant_partial">Non appliqué : %1$s. Ce firmware ne le gère peut-être pas.</string>
+  <string name="adb_grant_failed">Impossible d’accorder les permissions : %1$s</string>
+  <string name="adb_pair_port_not_found">Port d’appairage introuvable. Ouvrez « Associer l’appareil avec un code d’association » et laissez cet écran ouvert.</string>
+  <string name="pref_group_remote">Télécommande</string>
+  <string name="remote_host_title">Contrôler depuis un téléphone</string>
+  <string name="remote_host_summary">Afficher un QR code pour contrôler cette TV depuis un téléphone</string>
+  <string name="remote_host_instructions">Sur le téléphone, ouvrez Universal Ambient Light → Télécommande TV → Scanner le QR code. Le téléphone et la TV doivent être sur le même réseau.</string>
+  <string name="remote_host_disabled">Le contrôle depuis un téléphone est désactivé</string>
+  <string name="remote_host_no_network">La TV n’est connectée à aucun réseau</string>
+  <string name="remote_host_blocked">Le firmware de la TV ne laisse pas le service tourner en arrière-plan, un téléphone ne peut donc pas se connecter. Accordez les permissions de démarrage automatique dans Réglages, Général</string>
+  <string name="remote_host_no_clients">Aucun téléphone connecté</string>
+  <string name="remote_host_clients">Connectés : %1$s</string>
+  <string name="remote_host_enable">Autoriser le contrôle depuis un téléphone</string>
+  <string name="remote_host_enable_summary">Un service en arrière-plan reste actif pour que le téléphone puisse allumer l’éclairage à tout moment</string>
+  <string name="remote_host_reset_code">Changer le code d’appairage</string>
+  <string name="remote_host_reset_code_summary">Les téléphones appairés perdent l’accès jusqu’à ce qu’ils scannent le nouveau QR code</string>
+  <string name="remote_host_reset_confirm">Tous les téléphones appairés seront déconnectés et devront scanner le nouveau QR code. Continuer ?</string>
+  <string name="remote_host_qr_description">QR code d’appairage</string>
+  <string name="remote_host_name">TV</string>
+  <string name="remote_host_address">Adresse</string>
+  <string name="remote_host_code">Code</string>
+  <string name="remote_tvs_title">Télécommande TV</string>
+  <string name="remote_tvs_summary">Contrôler l’éclairage d’une TV depuis ce téléphone</string>
+  <string name="remote_tvs_intro">Sur la TV, ouvrez l’app et allez dans « Contrôler depuis un téléphone » : elle affiche un QR code et un code pour la saisie manuelle.</string>
+  <string name="remote_tvs_scan">Scanner le QR code</string>
+  <string name="remote_tvs_manual">Saisir le code manuellement</string>
+  <string name="remote_tvs_connecting">Connexion à la TV…</string>
+  <string name="remote_tvs_paired">TV appairées</string>
+  <string name="remote_tvs_active">Sous contrôle</string>
+  <string name="remote_tvs_online">Sur le réseau</string>
+  <string name="remote_tvs_found">Trouvée sur le réseau</string>
+  <string name="remote_tvs_refresh">Rechercher à nouveau</string>
+  <string name="remote_tvs_none_found">Aucune TV trouvée. Ouvrez « Contrôler depuis un téléphone » sur la TV.</string>
+  <string name="remote_tvs_forget">Oublier</string>
+  <string name="remote_tvs_forget_confirm">Le téléphone oubliera cette TV. Pour la contrôler à nouveau, scannez son QR code.</string>
+  <string name="remote_tvs_connect">Connecter</string>
+  <string name="remote_scan_hint">Pointez la caméra vers le QR code affiché sur l’écran de la TV</string>
+  <string name="remote_manual_hint">L’adresse et le code sont affichés sur la TV sous le QR code.</string>
+  <string name="remote_banner_title">TV : %1$s</string>
+  <string name="remote_banner_connected">Connecté, les changements s’appliquent sur la TV</string>
+  <string name="remote_banner_connecting">Connexion…</string>
+  <string name="remote_banner_retry">Réessayer</string>
+  <string name="remote_banner_disconnect">Déconnecter</string>
+  <string name="remote_settings_offline">Pas de connexion à la TV : les changements seront envoyés dès son retour</string>
+  <string name="remote_accessibility_on_tv">Activez d’abord le service d’accessibilité de l’app sur la TV</string>
+  <string name="remote_detect_frame_summary">Les coins se règlent sur la TV elle-même. D’ici, vous pouvez lancer la recherche de l’écran dans l’image de la caméra.</string>
+  <string name="remote_detect_frame_started">La TV cherche l’écran dans l’image de la caméra</string>
+  <string name="remote_adb_runs_on_tv">Ces actions s’exécutent sur la TV</string>
+  <string name="remote_adb_pair_instruction">Sur la TV, ouvrez Débogage sans fil → « Associer l’appareil avec un code d’association » et saisissez le code à 6 chiffres ici. Le port peut rester vide : la TV le trouve elle-même.</string>
+  <string name="remote_adb_pair_port_optional">Port d’appairage (facultatif)</string>
+  <string name="remote_adb_need_accessibility">Activez le service d’accessibilité de l’app sur la TV, puis réessayez.</string>
+  <string name="remote_opened_on_tv">Ouvert sur la TV</string>
+  <string name="remote_confirm_on_tv">Confirmez la capture d’écran sur la TV avec la télécommande</string>
+  <string name="remote_error_activity_blocked">Android sur la TV n’a pas laissé l’app afficher sa fenêtre par-dessus l’actuelle. Ouvrez l’app sur la TV ou accordez les permissions de démarrage automatique via ADB.</string>
+  <string name="remote_error_background_start">Android sur la TV n’a pas autorisé le démarrage du service en arrière-plan. Accordez les permissions de démarrage automatique via ADB ou ouvrez l’app sur la TV.</string>
+  <string name="remote_error_camera_not_running">La capture caméra ne tourne pas sur la TV</string>
+  <string name="remote_error_offline">Pas de connexion à la TV</string>
+  <string name="remote_error_not_found">TV introuvable. Le téléphone et la TV doivent être sur le même réseau, avec le contrôle depuis un téléphone activé dans l’app sur la TV.</string>
+  <string name="remote_error_code_rejected">La TV n’a pas accepté le code d’appairage. Scannez à nouveau le QR code affiché sur la TV.</string>
+  <string name="remote_error_wrong_tv">Une autre TV a répondu à cette adresse. Scannez à nouveau le QR code.</string>
+  <string name="remote_error_version">Les versions de l’app sur le téléphone et la TV ne sont pas compatibles. Mettez à jour les deux.</string>
+  <string name="remote_notification_channel">Contrôle depuis un téléphone</string>
+  <string name="remote_notification_title">Le contrôle depuis un téléphone est activé</string>
+  <string name="remote_notification_waiting">En attente d’un téléphone</string>
+  <string name="remote_notification_connected">Connecté : %1$s</string>
+  <!-- Effects without screen capture -->
+  <string name="effects_title">Effets</string>
+  <string name="effects_intro">Les effets allument la bande tout seuls, sans capture d’écran. Aucune permission d’enregistrement d’écran n’est nécessaire, et ce qui est sur la TV n’a pas d’importance.</string>
+  <string name="effects_group_static">Statique</string>
+  <string name="effects_group_dynamic">Animé</string>
+  <string name="effects_group_setup">Pour le réglage</string>
+  <string name="effects_group_sound">Son</string>
+  <string name="effects_parameters">Réglages : %1$s</string>
+  <string name="effects_now_off">L’éclairage est éteint. Choisissez un effet et il s’allume.</string>
+  <string name="effects_now_effect">En cours : %1$s</string>
+  <string name="effects_now_screen">L’éclairage suit l’écran maintenant. Choisir un effet le remplace.</string>
+  <string name="effects_turn_off">Éteindre</string>
+  <string name="effects_back_to_screen">Retour à l’écran</string>
+  <string name="effects_color">Couleur</string>
+  <string name="effects_color2">Deuxième couleur</string>
+  <string name="effects_hue">Teinte</string>
+  <string name="effects_saturation">Saturation</string>
+  <string name="effects_speed">Vitesse</string>
+  <string name="effects_brightness">Luminosité</string>
+  <string name="effects_temperature">Température de couleur</string>
+  <string name="effects_sensitivity">Sensibilité</string>
+  <string name="effects_standby">Garder allumé quand l’écran est éteint</string>
+  <string name="effects_standby_summary">La bande continue de luire comme une veilleuse tant que le boîtier TV est éveillé. Certaines TV coupent le réseau en veille, elle s’éteint alors quand même.</string>
+  <string name="unit_kelvin">%1$d K</string>
+  <string name="effect_solid">Couleur unie</string>
+  <string name="effect_gradient">Dégradé</string>
+  <string name="effect_white">Blanc cinéma</string>
+  <string name="effect_white_hint">Le blanc de référence pour regarder des films est 6500 K, les valeurs plus basses sont plus chaudes.</string>
+  <string name="effect_rainbow">Arc-en-ciel</string>
+  <string name="effect_color_cycle">Cycle de couleurs</string>
+  <string name="effect_breathing">Respiration</string>
+  <string name="effect_candle">Bougie</string>
+  <string name="effect_fire">Feu</string>
+  <string name="effect_aurora">Aurore</string>
+  <string name="effect_ocean">Océan</string>
+  <string name="effect_plasma">Plasma</string>
+  <string name="effect_comet">Comète</string>
+  <string name="effect_layout_test">Test de disposition</string>
+  <string name="effect_music">Musique en couleurs</string>
+  <string name="effect_music_hint">Sépare le son par fréquence : les basses allument le bas de l’écran en rouge, les aigus allument le haut en bleu. La bande réagit quand le son monte : les temps forts et changements flashent, un son constant comme le bruit ambiant s’éteint en quelques secondes. Le son est analysé sur l’appareil, il n’est ni enregistré ni envoyé ailleurs. Augmentez la sensibilité si la bande réagit à peine à la musique, baissez-la si elle clignote à cause du bruit ambiant. Sur un téléphone, activez « Garder allumé quand l’écran est éteint » pour que les lumières continuent écran éteint.</string>
+  <string name="effect_music_source">Source du son</string>
+  <string-array name="pref_list_music_source">
+    <item>Microphone</item>
+    <item>Son de cet appareil</item>
+  </string-array>
+  <string name="effect_music_source_hint">Le microphone entend la pièce : la musique de la TV, des enceintes ou d’un téléphone. « Son de cet appareil » est ce que ce boîtier TV ou ce téléphone joue lui-même, sans microphone. Le son envoyé à un ampli en bitstream Dolby ou DTS (passthrough) contourne Android et ne peut pas être capté ainsi.</string>
+  <string name="music_permission_required">La musique en couleurs a besoin d’accéder au microphone</string>
+  <string name="error_microphone_unavailable">Le microphone est indisponible : l’appareil n’en a pas, ou une autre app l’utilise</string>
+  <string name="error_output_audio_unavailable">Le son de cet appareil est indisponible : le firmware ne le donne pas aux apps. Choisissez le microphone comme source du son</string>
+  <string name="effect_layout_test_hint">En haut rouge, à droite vert, en bas bleu, à gauche jaune. Le point blanc parcourt la bande depuis la première LED dans le sens de la numérotation. Si les couleurs ou le trajet du point ne correspondent pas à la bande, corrigez la disposition des LED.</string>
+  <string name="effect_layout_test_strip_hint">Sur une bande LED, les limites de côtés de ce motif varient avec la profondeur d’analyse et les marges de capture. Pour vérifier chaque LED exactement, ouvrez Disposition des LED et activez « Afficher le test de disposition ».</string>
+  <string name="home_source_effect">Effet : %1$s</string>
+  <string name="remote_error_update_tv">L’app sur la TV est plus ancienne que cette fonction. Mettez-la à jour sur la TV.</string>
+
+  <!-- Remote: buttons, mouse, text and apps of the TV -->
+  <string name="tv_remote_title">Télécommande</string>
+  <string name="tv_remote_tab_keys">Boutons</string>
+  <string name="tv_remote_tab_mouse">Souris</string>
+  <string name="tv_remote_tab_text">Texte</string>
+  <string name="tv_remote_tab_apps">Apps</string>
+  <string name="tv_remote_adb_missing">Les boutons, la souris et le texte passent par ADB sur la TV, et il n’est pas disponible en ce moment : %1$s</string>
+  <string name="tv_remote_adb_missing_accessibility">Sans ADB, seuls les boutons système, les taps et le texte via le service d’accessibilité fonctionnent.</string>
+  <string name="tv_remote_adb_setup">Configurer ADB</string>
+  <string name="tv_remote_no_cursor">La TV n’autorise pas les fenêtres par-dessus les autres apps, le curseur n’est donc pas visible. Accordez les permissions de démarrage automatique via ADB.</string>
+  <string name="tv_remote_power">Marche/arrêt</string>
+  <string name="tv_remote_input">Source d’entrée</string>
+  <string name="tv_remote_settings">Réglages de la TV</string>
+  <string name="tv_remote_back">Retour</string>
+  <string name="tv_remote_home">Accueil</string>
+  <string name="tv_remote_menu">Menu</string>
+  <string name="tv_remote_ok">OK</string>
+  <string name="tv_remote_up">Haut</string>
+  <string name="tv_remote_down">Bas</string>
+  <string name="tv_remote_left">Gauche</string>
+  <string name="tv_remote_right">Droite</string>
+  <string name="tv_remote_volume_up">Volume +</string>
+  <string name="tv_remote_volume_down">Volume -</string>
+  <string name="tv_remote_mute">Muet</string>
+  <string name="tv_remote_play_pause">Lecture ou pause</string>
+  <string name="tv_remote_rewind">Retour rapide</string>
+  <string name="tv_remote_forward">Avance rapide</string>
+  <string name="tv_remote_previous">Précédent</string>
+  <string name="tv_remote_next">Suivant</string>
+  <string name="tv_remote_touchpad_hint">Glissez le doigt pour déplacer le curseur. Un tap clique, un appui long fait un appui long. Deux doigts défilent, un tap à deux doigts fait Retour.</string>
+  <string name="tv_remote_click">Cliquer</string>
+  <string name="tv_remote_text_label">Texte pour la TV</string>
+  <string name="tv_remote_text_hint">Sélectionnez un champ de texte sur la TV, une barre de recherche par exemple, et tapez ici. Le texte apparaît aussitôt sur la TV.</string>
+  <string name="tv_remote_enter">Entrée</string>
+  <string name="tv_remote_backspace">Supprimer</string>
+  <string name="tv_remote_clear">Effacer</string>
+  <string name="tv_remote_apps_loading">Chargement des apps de la TV…</string>
+  <string name="tv_remote_apps_empty">Aucune app trouvée sur la TV</string>
+  <string name="remote_tvs_switch">Autres TV</string>
+  <string name="remote_input_needs_adb">Cela nécessite ADB sur la TV (%1$s). Il se configure dans l’écran Télécommande.</string>
+  <string name="remote_app_not_found">L’app n’est pas installée sur la TV</string>
+
+  <!-- Lighting delay and auto-tuning with the phone camera -->
+  <string name="calibration_title">Réglage auto du délai</string>
+  <string name="calibration_needs_remote">Le réglage auto filme la TV avec la caméra du téléphone, il se fait donc depuis un téléphone appairé à la TV.</string>
+  <string name="calibration_needs_screen">Activez l’éclairage en mode capture d’écran sur la TV et lancez un film : le délai est mesuré dessus.</string>
+  <string name="calibration_turn_on">Activer l’éclairage</string>
+  <string name="calibration_intro">Le téléphone filme la TV et le halo sur le mur et compare quand l’image et la bande changent. Le délai est mesuré sur ce qui est en cours de lecture, chaque app et source a donc sa propre valeur.</string>
+  <string name="calibration_steps">1. Lancez un film ou une vidéo avec beaucoup de changements de scène.\n2. Éteignez les lumières de la pièce.\n3. Placez-vous de façon à voir tout l’écran de la TV et le mur autour, et tenez le téléphone immobile pendant environ une minute.</string>
+  <string name="calibration_start">Démarrer</string>
+  <string name="calibration_searching">La bande s’éteint quelques secondes pendant que le téléphone cherche l’écran. Tenez le téléphone immobile.</string>
+  <string name="calibration_measuring">Mesure en cours. Changements de scène : %1$d, secondes : %2$d. Tenez le téléphone immobile.</string>
+  <string name="calibration_glow_invisible">La caméra voit à peine le halo de la bande. Éteignez les lumières et assurez-vous que le mur autour de la TV est dans le cadre.</string>
+  <string name="calibration_result_ahead">La bande est %1$d ms en avance sur l’image</string>
+  <string name="calibration_result_behind">La bande est %1$d ms en retard sur l’image</string>
+  <string name="calibration_result_in_sync">La bande et l’image sont synchronisées</string>
+  <string name="calibration_result_details">Changements de scène : %1$d. Précision d’environ ±%2$d ms, correspondance %3$d%%.</string>
+  <string name="calibration_unreliable">Le résultat n’est pas fiable : trop peu de changements de scène ou le téléphone a bougé. Mieux vaut répéter sur une scène plus dynamique.</string>
+  <string name="calibration_behind_hint">Un délai ne peut pas corriger une bande en retard. Réduisez le lissage ou choisissez une méthode de capture plus rapide.</string>
+  <string name="calibration_current">Réglé : %1$d ms. Suggéré : %2$d ms.</string>
+  <string name="calibration_save_app">Enregistrer pour %1$s</string>
+  <string name="calibration_save_all">Enregistrer pour toutes les apps</string>
+  <string name="calibration_no_usage_access">La TV n’indique pas quelle app est à l’écran, le délai est donc enregistré pour toutes les apps. Le délai par app nécessite l’accès à l’usage, accordé avec les permissions de démarrage automatique via ADB.</string>
+  <string name="calibration_saved">Enregistré : %1$d ms. La TV l’applique tout de suite.</string>
+  <string name="calibration_repeat">Mesurer à nouveau</string>
+  <string name="calibration_error_no_screen">L’écran de la TV n’a pas été trouvé dans l’image. Pointez la caméra de façon à voir tout l’écran, et réessayez.</string>
+  <string name="calibration_error_too_dark">L’image est trop sombre. La TV doit être allumée et afficher quelque chose d’assez lumineux.</string>
+  <string name="calibration_error_too_close">La TV remplit presque toute l’image et ne laisse pas de place pour le mur. Reculez un peu.</string>
+  <string name="calibration_error_static">Trop peu de changements de scène pour une mesure. Lancez quelque chose de plus dynamique et réessayez.</string>
+  <string name="calibration_error_not_running">Activez d’abord l’éclairage sur la TV.</string>
+  <string name="calibration_error_not_screen">Le réglage auto fonctionne avec la capture d’écran, et la TV affiche un effet ou utilise la caméra.</string>
+  <string name="delay_title">Délai d’éclairage</string>
+  <string name="delay_summary">Délai par app et réglage auto avec la caméra du téléphone</string>
+  <string name="delay_intro">Si la bande est en avance sur l’image, un délai la retient. Les lecteurs et sources traitent la vidéo différemment, une app peut donc avoir son propre délai : la TV l’applique quand cette app est à l’écran.</string>
+  <string name="delay_global">Délai pour toutes les apps</string>
+  <string name="delay_calibration_title">Réglage auto</string>
+  <string name="delay_calibration_summary">La caméra du téléphone filme la TV et le halo et trouve le délai sur le film en cours.</string>
+  <string name="delay_calibration_open">Régler avec la caméra</string>
+  <string name="delay_calibration_on_phone">Le réglage auto se fait depuis un téléphone : ouvrez-y Télécommande TV, connectez-vous à cette TV et allez dans Réglages, Délai d’éclairage.</string>
+  <string name="delay_apps_title">Délai par app</string>
+  <string name="delay_no_usage_access">La TV n’indique pas quelle app est à l’écran. Accordez l’accès à l’usage via ADB, sinon le délai pour toutes les apps est utilisé partout.</string>
+  <string name="delay_apps_empty">Aucune app avec son propre délai pour l’instant.</string>
+  <string name="delay_apps_remove">Supprimer</string>
+  <string name="delay_apps_add">Ajouter une app</string>
+
+  <!-- Sleep timer -->
+  <string name="sleep_timer">Minuteur de sommeil</string>
+  <string name="sleep_timer_minutes">Dans %1$d min</string>
+  <string name="sleep_timer_cancel">Désactiver le minuteur</string>
+  <string name="sleep_timer_until">S’éteint à %1$s</string>
+  <!-- More controllers and smart lights -->
+  <string name="error_hue_not_paired">Le pont Hue n’est pas appairé. Ouvrez Réglages, Connexion et appairez le pont avec son bouton.</string>
+  <string name="error_nanoleaf_not_paired">Nanoleaf n’est pas appairé. Ouvrez Réglages, Connexion et appairez les panneaux.</string>
+  <string name="error_no_lamps">Aucune lampe n’est affectée à une zone d’écran. Ouvrez Réglages, Connexion, Lampes et zones.</string>
+
+  <!-- Controller picker -->
+  <string name="devices_title">Contrôleur</string>
+  <string name="devices_found">Trouvés sur le réseau</string>
+  <string name="devices_searching">Recherche d’appareils sur le réseau…</string>
+  <string name="devices_nothing_found">Rien n’a répondu. Vérifiez que le contrôleur est sur le même réseau, ou choisissez son type ci-dessous et saisissez l’adresse à la main.</string>
+  <string name="devices_search_again">Rechercher à nouveau</string>
+  <string name="devices_sweep">Vérifier toutes les adresses</string>
+  <string name="devices_sweep_summary">Pour WLED et Hyperion sans mDNS. Prend une à deux minutes.</string>
+  <string name="devices_sweep_progress">Vérification des adresses : %1$d%%</string>
+  <string name="devices_manual">Choisir par type</string>
+  <string name="devices_current">Actuel</string>
+  <string name="devices_lamps_count">Lampes : %1$d</string>
+  <string name="devices_remote_note">La recherche part de ce téléphone, la TV doit donc être sur le même réseau.</string>
+  <string name="devices_group_strip">Bande adressable sur le réseau</string>
+  <string name="devices_group_usb">Bande en USB</string>
+  <string name="devices_group_lamps">Lampes et panneaux</string>
+  <string name="devices_group_server">Serveur Ambilight</string>
+
+  <!-- Output types -->
+  <string name="output_wled">WLED</string>
+  <string name="output_wled_summary">ESP8266 ou ESP32 avec le firmware WLED</string>
+  <string name="output_ddp">DDP</string>
+  <string name="output_ddp_summary">WLED, ESPixelStick, FPP et autres récepteurs DDP</string>
+  <string name="output_e131">E1.31 (sACN)</string>
+  <string name="output_e131_summary">ESPixelStick, Falcon, FPP, nœuds DMX</string>
+  <string name="output_artnet">Art-Net</string>
+  <string name="output_artnet_summary">Nœuds DMX et contrôleurs de pixels</string>
+  <string name="output_tpm2net">tpm2.net</string>
+  <string name="output_tpm2net_summary">Récepteurs compatibles Jinx !</string>
+  <string name="output_udpraw">UDP brut</string>
+  <string name="output_udpraw_summary">RVB brut en un paquet, jusqu’à 490 LED</string>
+  <string name="output_opc">Open Pixel Control</string>
+  <string name="output_opc_summary">FadeCandy et fcserver</string>
+  <string name="output_adalight">Adalight et kits USB</string>
+  <string name="output_adalight_summary">Arduino, ESP, Skydimo et autres cartes en câble USB</string>
+  <string name="output_hue">Philips Hue</string>
+  <string name="output_hue_summary">Lampes via le pont Hue</string>
+  <string name="output_nanoleaf">Nanoleaf</string>
+  <string name="output_nanoleaf_summary">Shapes, Canvas, Elements, Lines, Light Panels</string>
+  <string name="output_wiz">WiZ</string>
+  <string name="output_wiz_summary">Lampes WiZ Connected, y compris Philips WiZ</string>
+  <string name="output_yeelight">Yeelight</string>
+  <string name="output_yeelight_summary">Nécessite le contrôle LAN activé dans l’app Yeelight</string>
+  <string name="output_lifx">LIFX</string>
+  <string name="output_lifx_summary">Lampes LIFX sur le réseau local</string>
+  <string name="output_govee">Govee</string>
+  <string name="output_govee_summary">Nécessite le contrôle LAN activé dans l’app Govee Home</string>
+  <string name="output_tuya">Sync box HDMI (Action)</string>
+  <string name="output_tuya_summary">Boîtier de synchronisation HDMI LSC/Action piloté en local, et autres lampes Tuya</string>
+  <string name="output_homeassistant">Home Assistant</string>
+  <string name="output_homeassistant_summary">Toutes les lampes connectées à Home Assistant</string>
+  <string name="output_hyperion">Hyperion / HyperHDR</string>
+  <string name="output_hyperion_summary">L’image part vers un serveur Hyperion ou HyperHDR qui pilote les LED</string>
+
+  <!-- Controller settings -->
+  <string name="extra_outputs_title">Contrôleurs supplémentaires</string>
+  <string name="extra_outputs_summary_empty">Une deuxième bande, des barres latérales ou des lampes à côté du contrôleur principal</string>
+  <string name="extra_outputs_summary_count">Ajoutés : %1$d</string>
+  <string name="extra_outputs_hint">Ils tournent avec le contrôleur principal et affichent la même image. Chacun a sa propre adresse et disposition de LED : la disposition définit les côtés couverts, et les marges de capture la restreignent à une partie de l’écran.</string>
+  <string name="extra_outputs_add">Ajouter un contrôleur</string>
+  <string name="extra_output_title">Contrôleur supplémentaire</string>
+  <string name="extra_output_off">éteint</string>
+  <string name="extra_output_delete">Supprimer le contrôleur</string>
+  <string name="extra_output_delete_confirm">Son adresse et sa disposition de LED seront perdues.</string>
+  <string name="pref_title_output_enabled">Activé</string>
+  <string name="pref_title_output_name">Nom</string>
+  <string name="pref_summary_output_name_empty">Non défini</string>
+  <string name="controller_change">Changer</string>
+  <string name="controller_no_address">adresse non définie</string>
+  <string name="pref_title_color_order">Ordre des couleurs</string>
+  <string name="pref_title_dmx_universe">Univers de départ</string>
+  <string name="pref_summary_dmx_universe">%1$d, une bande plus longue continue dans les univers suivants</string>
+  <string name="pref_title_dmx_leds_per_universe">LED par univers</string>
+  <string name="pref_summary_dmx_leds_per_universe">%1$d (170 remplissent les 510 canaux d’un univers)</string>
+  <string name="pref_title_tpm2_leds_per_packet">LED par paquet</string>
+  <string name="pref_title_opc_channel">Canal OPC</string>
+  <string name="pref_summary_opc_channel">%1$d (0 signifie tous les canaux du serveur)</string>
+  <string name="pref_summary_e131_multicast">Vide : multicast vers 239.255.x.y</string>
+  <string name="home_target_multicast">multicast</string>
+  <string name="pref_title_hue_pairing">Appairage du pont</string>
+  <string name="pref_title_nanoleaf_pairing">Appairage des panneaux</string>
+  <string name="pref_summary_paired">Appairé</string>
+  <string name="pref_summary_not_paired">Non appairé, appuyez pour appairer</string>
+
+  <!-- Pairing -->
+  <string name="action_pair">Appairer</string>
+  <string name="pair_in_progress">Appairage…</string>
+  <string name="pair_failed">Impossible d’appairer : %1$s</string>
+  <string name="hue_pair_title">Appairer le pont Hue</string>
+  <string name="hue_pair_text">Appuyez sur le bouton rond en haut du pont, puis sur Appairer dans les 30 secondes.</string>
+  <string name="hue_pair_button_not_pressed">Le pont indique que son bouton n’a pas été pressé. Pressez-le et réessayez.</string>
+  <string name="nanoleaf_pair_title">Appairer Nanoleaf</string>
+  <string name="nanoleaf_pair_text">Maintenez le bouton marche du contrôleur 5 à 7 secondes jusqu’à ce que sa lumière clignote, puis appuyez sur Appairer dans les 30 secondes.</string>
+  <string name="nanoleaf_pair_rejected">Nanoleaf a refusé : le bouton n’a pas été maintenu ou plus de 30 secondes se sont écoulées.</string>
+  <string name="pair_need_host">Saisissez d’abord l’adresse</string>
+
+  <!-- Lights of other systems -->
+  <string name="lamps_dialog_title">Lampes %1$s</string>
+  <string name="lamps_hint_network">Les lampes sont cherchées sur le réseau local. Allumez-les et vérifiez qu’elles sont sur le même Wi-Fi.</string>
+  <string name="lamps_hint_hue">Appairez d’abord le pont, puis choisissez une zone pour chaque lampe.</string>
+  <string name="lamps_error">Impossible d’obtenir la liste des lampes : %1$s</string>
+  <string name="lamps_lamp_missing">Introuvable sur le réseau en ce moment</string>
+  <string name="lamps_identify">Faire clignoter</string>
+
+  <!-- Home: controller setup hint -->
+  <string name="home_setup_button">Configurer le contrôleur</string>
+  <string name="home_setup_no_host">L’adresse du contrôleur n’est pas définie</string>
+  <string name="home_setup_no_lamps">Aucune lampe n’est affectée à une zone d’écran</string>
+  <string name="home_setup_not_paired">%1$s n’est pas encore appairé</string>
+  <string name="home_setup_no_token">Le jeton Home Assistant n’est pas défini</string>
+
+  <!-- Connection errors of LED controllers and lights -->
+  <string name="error_device_unreachable">Impossible de joindre le contrôleur. Vérifiez son adresse et son alimentation, et qu’il est sur le même réseau.</string>
+  <string name="error_device_connection_lost">La connexion au contrôleur a été perdue, capture arrêtée.</string>
+  <string name="error_lamps_unreachable">Impossible de joindre les lampes. Vérifiez qu’elles sont alimentées et sur le même réseau.</string>
+  <string name="error_lamps_connection_lost">La connexion aux lampes a été perdue, capture arrêtée.</string>
+
+  <!-- WLED LED count check -->
+  <string name="devices_led_mismatch_title">Le nombre de LED diffère</string>
+  <string name="devices_led_mismatch_text">LED dans WLED : %1$d, dans la disposition de l’app : %2$d. Avec des nombres différents, une partie de la bande reste éteinte ou les couleurs tombent au mauvais endroit.</string>
+  <string name="devices_led_mismatch_layout">Configurer la disposition</string>
+  <string name="devices_led_mismatch_later">Pas maintenant</string>
+
+  <!-- Local network access (Android 17) -->
+  <string name="error_local_network">Pas d’accès au réseau local. Autorisez Appareils à proximité pour l’app dans les réglages système.</string>
+
+  <!-- Hue entertainment area -->
+  <string name="pref_title_hue_area">Zone de divertissement</string>
+  <string name="pref_summary_hue_area_none">Non utilisée, les lampes reçoivent les couleurs une par une</string>
+  <string name="hue_area_none">Lampes une par une</string>
+  <string name="hue_area_none_summary">Quelques mises à jour par seconde, les zones se choisissent ici</string>
+  <string name="hue_area_summary">Flux jusqu’à 25 fois par seconde, les emplacements viennent de l’app Hue</string>
+  <string name="hue_area_hint">Les zones se créent dans l’app Hue sous Zones de divertissement. Le pont envoie les couleurs à leurs lampes, chaque lampe prend la couleur de sa place autour de l’écran.</string>
+  <string name="hue_area_empty">Le pont n’a pas encore de zone de divertissement.</string>
+  <string name="hue_area_no_key">Le pont a été appairé par une ancienne version de l’app, sans clé de streaming. Réappairez-le pour utiliser une zone.</string>
+  <string name="hue_area_repair">Réappairer</string>
+  <string name="hue_area_error">Impossible d’obtenir les zones : %1$s</string>
+  <string name="pref_summary_hue_area_lamps">Les lampes et leurs emplacements sont réglés par la zone dans l’app Hue</string>
+  <string name="error_hue_no_clientkey">Le pont Hue doit être réappairé : la zone de divertissement nécessite une clé de streaming. Ouvrez Réglages, Connexion.</string>
+  <string name="home_setup_hue_repair">Le pont Hue doit être réappairé</string>
+  <string name="hue_area_loading">Interrogation du pont…</string>
+
+  <!-- Zigbee2MQTT -->
+  <string name="output_z2m">Zigbee2MQTT</string>
+  <string name="output_z2m_summary">Lampes Zigbee via un broker MQTT</string>
+  <string name="pref_title_mqtt_username">Utilisateur MQTT</string>
+  <string name="pref_summary_mqtt_no_login">Sans identifiant</string>
+  <string name="pref_title_mqtt_password">Mot de passe MQTT</string>
+  <string name="pref_summary_mqtt_password_empty">Non défini</string>
+  <string name="pref_summary_mqtt_password_set">Enregistré</string>
+  <string name="pref_title_z2m_base_topic">Topic de base Zigbee2MQTT</string>
+  <string name="lamps_hint_z2m">La liste vient du broker, Zigbee2MQTT l’y garde. Vérifiez l’adresse du broker, l’identifiant et le topic de base.</string>
+  <string name="lamps_hint_tuya">Ajoutez chaque lampe sous la forme ip|deviceId|localKey|version (version 3.3, 3.4 ou 3.5, facultative). La clé locale vient de la plateforme Tuya IoT ou d’un outil d’extraction local.</string>
+  <string name="lamps_manual_label">ip|deviceId|localKey[|version]</string>
+  <string name="lamps_manual_add">Ajouter</string>
+  <string name="tuya_add_lamp">Ajouter le sync box HDMI</string>
+  <string name="tuya_lamp_title">Ajouter le sync box HDMI</string>
+  <string name="tuya_lamp_cloud_hint">Connectez-vous avec votre projet Tuya IoT (iot.tuya.com → Cloud → votre projet). La clé locale est lue là, rien n’est envoyé ailleurs.</string>
+  <string name="tuya_cloud_id">Access ID</string>
+  <string name="tuya_cloud_secret">Access secret</string>
+  <string name="tuya_cloud_region">Région (eu, us, cn, in, sg)</string>
+  <string name="tuya_cloud_fetch">Récupérer mes appareils</string>
+  <string name="tuya_cloud_loading">Chargement…</string>
+  <string name="tuya_ip_unknown">IP inconnue</string>
+  <string name="tuya_search">Chercher sur le réseau</string>
+  <string name="tuya_searching">Recherche…</string>
+  <string name="tuya_lamp_ip">Adresse IP</string>
+  <string name="tuya_lamp_version">Version</string>
+  <string name="tuya_lamp_summary">Mode segments : la bande suit l’écran zone par zone</string>
+  <string name="pref_title_tuya_segments">Segments de la bande</string>
+  <string name="pref_summary_tuya_segments_default">Gauche 6, haut 8, droite 4 (défaut du HDMI sync box)</string>
+  <string name="pref_summary_tuya_segments">%1$s - appuyez pour calibrer sur la bande</string>
+  <string name="tuya_segments_title">Segments de la bande</string>
+  <string name="tuya_segments_hint">Nombre de segments par côté. La bande s’allume pendant la saisie : gauche en rouge, haut en vert, droite en bleu.</string>
+  <string name="tuya_segments_left">Gauche</string>
+  <string name="tuya_segments_top">Haut</string>
+  <string name="tuya_segments_right">Droite</string>
+  <string name="tuya_segments_no_lamp">Ajoutez d’abord une lampe : l’aperçu a besoin de son adresse et de sa clé.</string>
+  <string name="remote_layout_test_unsupported_output">Sélectionnez une sortie LED adressable sur la TV</string>
+  <string name="remote_layout_test_no_device">Aucun appareil série USB connecté à la TV</string>
+  <string name="remote_layout_test_start_failed">Impossible de lancer le test de disposition sur la TV</string>
+  <string name="remote_layout_test_timeout">Délai dépassé en attendant l’autorisation USB sur la TV</string>
+  <string name="remote_layout_test_denied">Autorisation USB ou lancement du test refusé sur la TV</string>
+  <string name="led_layout_direct_test">Afficher le test de disposition</string>
+  <string name="error_mstar_capture_stopped">La capture matérielle MStar s’est arrêtée : %1$s</string>
 </resources>

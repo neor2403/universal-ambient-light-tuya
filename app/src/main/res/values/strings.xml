@@ -277,12 +277,14 @@
     <item>English</item>
     <item>Русский</item>
     <item>Deutsch</item>
+    <item>Français</item>
   </string-array>
   <string-array name="pref_list_language_values">
     <item>default</item>
     <item>en</item>
     <item>ru</item>
     <item>de</item>
+    <item>fr</item>
   </string-array>
 
   <string name="error_empty_host">Server address is not set. Open Settings → Connection → Host and enter the IP of your Hyperion/HyperHDR/WLED device, or use Scan network</string>
@@ -820,6 +822,8 @@
   <string name="output_lifx_summary">LIFX lights on the local network</string>
   <string name="output_govee">Govee</string>
   <string name="output_govee_summary">Needs LAN Control enabled in the Govee Home app</string>
+  <string name="output_tuya">HDMI Sync Box (Action)</string>
+  <string name="output_tuya_summary">LSC/Action HDMI sync box driven locally, and other Tuya lights</string>
   <string name="output_homeassistant">Home Assistant</string>
   <string name="output_homeassistant_summary">Any lights connected to Home Assistant</string>
   <string name="output_hyperion">Hyperion / HyperHDR</string>
@@ -924,6 +928,32 @@
   <string name="pref_summary_mqtt_password_set">Saved</string>
   <string name="pref_title_z2m_base_topic">Zigbee2MQTT base topic</string>
   <string name="lamps_hint_z2m">The list comes from the broker, Zigbee2MQTT keeps it there. Check the broker address, login and base topic.</string>
+  <string name="lamps_hint_tuya">Add each light as ip|deviceId|localKey|version (version 3.3, 3.4 or 3.5, optional). The local key comes from the Tuya IoT platform or a local extraction tool.</string>
+  <string name="lamps_manual_label">ip|deviceId|localKey[|version]</string>
+  <string name="lamps_manual_add">Add</string>
+  <string name="tuya_add_lamp">Add the HDMI sync box</string>
+  <string name="tuya_lamp_title">Add the HDMI sync box</string>
+  <string name="tuya_lamp_cloud_hint">Sign in with your Tuya IoT project (iot.tuya.com → Cloud → your project). The local key is read from there, nothing is sent anywhere else.</string>
+  <string name="tuya_cloud_id">Access ID</string>
+  <string name="tuya_cloud_secret">Access secret</string>
+  <string name="tuya_cloud_region">Region (eu, us, cn, in, sg)</string>
+  <string name="tuya_cloud_fetch">Get my devices</string>
+  <string name="tuya_cloud_loading">Loading…</string>
+  <string name="tuya_ip_unknown">IP unknown</string>
+  <string name="tuya_search">Search the network</string>
+  <string name="tuya_searching">Searching…</string>
+  <string name="tuya_lamp_ip">IP address</string>
+  <string name="tuya_lamp_version">Version</string>
+  <string name="tuya_lamp_summary">Segments mode: the strip follows the screen zone by zone</string>
+  <string name="pref_title_tuya_segments">Strip segments</string>
+  <string name="pref_summary_tuya_segments_default">Left 6, top 8, right 4 (default of the HDMI sync box)</string>
+  <string name="pref_summary_tuya_segments">%1$s - tap to calibrate on the strip</string>
+  <string name="tuya_segments_title">Strip segments</string>
+  <string name="tuya_segments_hint">How many segments each side has. The strip lights up while you change them: left is red, top green, right blue.</string>
+  <string name="tuya_segments_left">Left</string>
+  <string name="tuya_segments_top">Top</string>
+  <string name="tuya_segments_right">Right</string>
+  <string name="tuya_segments_no_lamp">Add a light first: the preview needs its address and key.</string>
     <string name="remote_layout_test_unsupported_output">Select an addressable LED output on the TV</string>
     <string name="remote_layout_test_no_device">No USB serial device connected to the TV</string>
     <string name="remote_layout_test_start_failed">Could not start LED layout test on the TV</string>

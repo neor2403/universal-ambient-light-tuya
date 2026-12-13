@@ -265,6 +265,12 @@ internal fun ColumnScope.ConnectionSection(
                 MainLampBehavior(prefs)
             }
 
+            OutputType.TUYA -> {
+                TuyaSegmentsPreference(prefs, state.lampsSpec)
+                LampZonesPreference(state.lampsSpec) { state.showLampsDialog = true }
+                MainLampBehavior(prefs)
+            }
+
             OutputType.ZIGBEE2MQTT -> {
                 MqttSettings(prefs)
                 LampZonesPreference(state.lampsSpec) { state.showLampsDialog = true }

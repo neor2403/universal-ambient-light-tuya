@@ -54,6 +54,8 @@ data class ConnectionConfig(
     val mqttUsername: String = "",
     val mqttPassword: String = "",
     val z2mBaseTopic: String = Zigbee2MqttClient.DEFAULT_BASE_TOPIC,
+    /** Segments per side of a Tuya strip: `left,top,right`. */
+    val tuyaSegments: String = "",
 ) {
 
     companion object {
@@ -126,7 +128,8 @@ data class ConnectionConfig(
                 mqttUsername = prefs.getString(R.string.pref_key_mqtt_username, "").orEmpty(),
                 mqttPassword = prefs.getString(R.string.pref_key_mqtt_password, "").orEmpty(),
                 z2mBaseTopic = prefs.getString(R.string.pref_key_z2m_base_topic, null)?.trim()
-                    ?.ifEmpty { null } ?: Zigbee2MqttClient.DEFAULT_BASE_TOPIC
+                    ?.ifEmpty { null } ?: Zigbee2MqttClient.DEFAULT_BASE_TOPIC,
+                tuyaSegments = prefs.getString(R.string.pref_key_tuya_segments, "") ?: ""
             )
         }
     }
