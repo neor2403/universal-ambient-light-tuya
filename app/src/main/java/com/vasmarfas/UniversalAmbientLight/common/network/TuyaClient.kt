@@ -41,6 +41,8 @@ class TuyaClient(
     settings: LampSettings,
     /** Segments per side from the settings (`left,top,right`), used when the lamp does not say. */
     segmentsSpec: String? = null,
+    /** 1..255 ceiling of the segment brightness, for strips without a brightness DP. */
+    private val mMaxBrightness: Int = 255,
 ) : ZoneLampClient(lampsSpec, settings) {
 
     private enum class Version(val id: String) {
@@ -282,9 +284,9 @@ class TuyaClient(
                 }
             }
             if (count == 0L) continue
-            mSegments[index] = (r / count).toInt()
-            mSegments[index + 1] = (g / count).toInt()
-            mSegments[index + 2] = (b / count).toInt()
+            mSegments[index] = ((r / count).toInt() * mMaxBrightness / 255)
+            mSegments[index + 1] = ((g / count).toInt() * mMaxBrightness / 255)
+            mSegments[index + 2] = ((b / count).toInt() * mMaxBrightness / 255)
         }
     }
 
@@ -294,6 +296,20 @@ class TuyaClient(
      */
     @Throws(IOException::class)
     private fun paintSegments(session: Session) {
+        // Some firmwares ignore a segment with value 0 and keep its old colour: a
+        // fully black frame turns the whole strip off, and single dark segments go
+        // to the lowest brightness instead of 0.
+        var lit = false
+        for (i in 0 until SEGMENT_COUNT) {
+            if (mSegments[i * 3] + mSegments[i * 3 + 1] + mSegments[i * 3 + 2] > 0) {
+                lit = true
+                break
+            }
+        }
+        if (!lit) {
+            sendDps(session, JSONObject().put(DP_SWITCH, false))
+            return
+        }
         val payload = ByteArray(SEGMENT_HEADER_SIZE + SEGMENT_COUNT * 6)
         payload[1] = SEGMENT_COMMAND_COMBINATION.toByte()
         payload[3] = SEGMENT_COUNT.toByte()
@@ -614,6 +630,9 @@ class TuyaClient(
         private const val SEGMENT_COMMAND_COMBINATION = 3
         private const val SEGMENT_INTERVAL_MS = 500L
 
+        /** Under this value the strip shows pink instead of dim colours, so it is turned off. */
+        private const val DIM_OFF_LEVEL = 120
+
         // 20 segments over left / top / right, measured on the real strip: 6 left,
         // 8 top, 4 right (segments 18-19 are beyond the strip). There is no strip at
         // the bottom. A lamp can override them with `segments:gauche,haut,droite`.
@@ -851,7 +870,10 @@ class TuyaClient(
 
         /** H 0-360 and S, V 0-1000 as 6 big-endian bytes, the scale of DP 61. */
         private fun hsvBytes(r: Int, g: Int, b: Int): ByteArray {
-            val (h, s, v) = rgbToHsv(r, g, b)
+            val (h, s, rawV) = rgbToHsv(r, g, b)
+            // Cheap strips drift to pink at very low levels before turning off:
+            // below the dead band the segment is simply off.
+            val v = if (rawV < DIM_OFF_LEVEL) 1 else rawV
             return byteArrayOf(
                 (h shr 8).toByte(), h.toByte(),
                 (s shr 8).toByte(), s.toByte(),

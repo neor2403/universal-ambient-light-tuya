@@ -773,6 +773,7 @@
   <string name="tuya_segments_left">Gauche</string>
   <string name="tuya_segments_top">Haut</string>
   <string name="tuya_segments_right">Droite</string>
+  <string name="tuya_segments_brightness">Luminosité max</string>
   <string name="tuya_segments_no_lamp">Ajoutez d’abord une lampe : l’aperçu a besoin de son adresse et de sa clé.</string>
   <string name="remote_layout_test_unsupported_output">Sélectionnez une sortie LED adressable sur la TV</string>
   <string name="remote_layout_test_no_device">Aucun appareil série USB connecté à la TV</string>

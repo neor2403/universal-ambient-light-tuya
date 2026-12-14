@@ -52,6 +52,7 @@ internal fun TuyaSegmentsPreference(prefs: Preferences, lampsSpec: String) {
     )
     if (show) {
         TuyaSegmentsDialog(
+            prefs = prefs,
             lampsSpec = lampsSpec,
             initial = saved,
             onSave = { prefs.putString(R.string.pref_key_tuya_segments, it) },
@@ -62,6 +63,7 @@ internal fun TuyaSegmentsPreference(prefs: Preferences, lampsSpec: String) {
 
 @Composable
 internal fun TuyaSegmentsDialog(
+    prefs: Preferences,
     lampsSpec: String,
     initial: String,
     onSave: (String) -> Unit,
@@ -128,6 +130,13 @@ internal fun TuyaSegmentsDialog(
                             focused = if (it) 2 else null
                         }
                     }
+                    SliderPreference(
+                        prefs = prefs,
+                        keyRes = R.string.pref_key_tuya_brightness,
+                        title = stringResource(R.string.tuya_segments_brightness),
+                        range = 8..255,
+                        summaryProvider = { "${it * 100 / 255} %" },
+                    )
                 }
             }
         },

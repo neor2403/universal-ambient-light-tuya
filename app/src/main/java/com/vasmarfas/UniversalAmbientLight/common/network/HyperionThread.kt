@@ -540,7 +540,9 @@ class HyperionThread(
             OutputType.YEELIGHT -> YeelightClient(mConfig.lamps, lampSettings())
             OutputType.LIFX -> LifxClient(mConfig.lamps, lampSettings())
             OutputType.GOVEE -> GoveeClient(mConfig.lamps, lampSettings())
-            OutputType.TUYA -> TuyaClient(mConfig.lamps, lampSettings(), mConfig.tuyaSegments)
+            OutputType.TUYA -> TuyaClient(
+                mConfig.lamps, lampSettings(), mConfig.tuyaSegments, mConfig.tuyaBrightness
+            )
             OutputType.ZIGBEE2MQTT -> Zigbee2MqttClient(
                 host, mPort, mConfig.mqttUsername, mConfig.mqttPassword, mConfig.z2mBaseTopic,
                 mConfig.lamps, lampSettings()

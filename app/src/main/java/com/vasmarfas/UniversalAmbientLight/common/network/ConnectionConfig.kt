@@ -56,6 +56,8 @@ data class ConnectionConfig(
     val z2mBaseTopic: String = Zigbee2MqttClient.DEFAULT_BASE_TOPIC,
     /** Segments per side of a Tuya strip: `left,top,right`. */
     val tuyaSegments: String = "",
+    /** 1..255, ceiling of the segment brightness. */
+    val tuyaBrightness: Int = 255,
 ) {
 
     companion object {
@@ -129,7 +131,9 @@ data class ConnectionConfig(
                 mqttPassword = prefs.getString(R.string.pref_key_mqtt_password, "").orEmpty(),
                 z2mBaseTopic = prefs.getString(R.string.pref_key_z2m_base_topic, null)?.trim()
                     ?.ifEmpty { null } ?: Zigbee2MqttClient.DEFAULT_BASE_TOPIC,
-                tuyaSegments = prefs.getString(R.string.pref_key_tuya_segments, "") ?: ""
+                tuyaSegments = prefs.getString(R.string.pref_key_tuya_segments, "") ?: "",
+                tuyaBrightness = prefs.getInt(R.string.pref_key_tuya_brightness, 255)
+                    .coerceIn(1, 255)
             )
         }
     }
