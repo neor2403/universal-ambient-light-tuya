@@ -1,4 +1,4 @@
-# Sortie Tuya pour Universal Ambient Light
+﻿# Sortie Tuya pour Universal Ambient Light
 
 Sortie Tuya complète (protocole local, sans cloud) pour
 [universal-ambient-light](https://github.com/vasmarfas/universal-ambient-light), compilée et
@@ -12,7 +12,6 @@ testée contre un vrai boîtier Eurodomest HDMI sync box (Tuya 3.5).
 | `strings-fr.xml` | Traduction française complète : à placer dans `app/src/main/res/values-fr/strings.xml`. |
 | `tuya-output.patch` | Le diff complet (client + intégration + traduction) à appliquer sur un clone du dépôt. |
 | `TuyaRealBoxTest.kt` | Test JVM optionnel contre un vrai appareil (copie hors du projet, voir plus bas). |
-| `guide-tuya.gif` | Guide animé : du compte Tuya à la clé dans l'app (7 diapositives). |
 | `make_guide_gif.py` | Script Pillow qui génère le GIF (textes modifiables en tête de fichier). |
 
 Application du patch :
@@ -123,7 +122,7 @@ jetons Home Assistant) et ne quittent pas l'appareil sauf pour appeler l'API Tuy
 - `:app:compileFullDebugKotlin` : OK.
 - `:app:testFullDebugUnitTest` : OK (toute la suite existante).
 - `:app:assembleFullDebug` : APK debug complet, build natif CMake inclus : OK.
-- Contre le boîtier réel Eurodomest HDMI sync box (192.168.0.223, 3.5) : handshake,
+- Contre le boîtier réel Eurodomest HDMI sync box (ip-du-boîtier, 3.5) : handshake,
   dérivation de clé, trame de contrôle et écriture DP 24 confirmés (couleur relue sur le
   boîtier puis état restauré).
 - Récupération Cloud testée sur la TV (TIMVISION) : liste des appareils du projet avec

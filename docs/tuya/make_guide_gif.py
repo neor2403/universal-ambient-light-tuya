@@ -1,4 +1,4 @@
-"""Genere ual-tuya/guide-tuya.gif : les etapes de la creation du compte Tuya
+﻿"""Genere ual-tuya/guide-tuya.gif : les etapes de la creation du compte Tuya
 jusqu'a la cle locale dans l'app. Chaque diapositive reste 2,4 s."""
 
 from pathlib import Path
@@ -191,7 +191,7 @@ for slide in SLIDES:
         if width > WIDTH - 170:
             print(f"trop long ({width:.0f} px) : {line}")
 
-out = Path(r"C:\Users\mathieu\AppData\Roaming\Kodi\addons\plugin.video.m6direct\ual-tuya\guide-tuya.gif")
+out = Path(__file__).resolve().parent / "guide-tuya.gif"
 frames[0].save(
     out,
     save_all=True,

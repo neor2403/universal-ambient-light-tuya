@@ -1,4 +1,4 @@
-<img width="1280" height="720" alt="Universal Ambient Light" src="docs/banner.png" />
+﻿<img width="1280" height="720" alt="Universal Ambient Light" src="docs/banner.png" />
 
 # Universal Ambient Light - fork avec sortie Tuya locale
 
@@ -52,7 +52,6 @@ adb install -r app/build/outputs/apk/full/debug/app-full-debug.apk
 ## Documentation
 
 - [docs/tuya/README-fr.md](docs/tuya/README-fr.md) : protocole, format des DP, limites.
-- [docs/tuya/guide-tuya.gif](docs/tuya/guide-tuya.gif) : guide animé.
 - [docs/tuya/mask_capture.py](docs/tuya/mask_capture.py) : masquage des infos perso des captures.
 
 ## Limites

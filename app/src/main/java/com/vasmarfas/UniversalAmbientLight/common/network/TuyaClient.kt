@@ -1,7 +1,6 @@
 package com.vasmarfas.UniversalAmbientLight.common.network
 
 import android.os.SystemClock
-import com.vasmarfas.UniversalAmbientLight.common.util.ZoneColorExtractor
 import org.json.JSONObject
 import java.io.ByteArrayOutputStream
 import java.io.DataOutputStream
@@ -85,8 +84,6 @@ class TuyaClient(
     /** RGB of every segment of the strip, kept between frames in segments mode. */
     private val mSegments = IntArray(SEGMENT_COUNT * 3)
 
-    /** Zone colours of the last frame, filled by [ZoneColorExtractor]. */
-    private val mZoneColors = IntArray(ZoneColorExtractor.ZONE_COUNT * 3)
 
     private var mLastSegmentSend = 0L
 
@@ -219,27 +216,76 @@ class TuyaClient(
         if (!isConnected()) return
         val now = SystemClock.elapsedRealtime()
         if (now - mLastSegmentSend < SEGMENT_INTERVAL_MS) return
-        if (!ZoneColorExtractor.extract(data, width, height, mZoneColors)) return
-        // The strip runs bottom-left up the left side, across the top and down the
-        // right side; there is nothing at the bottom.
-        for (i in 0 until SEGMENT_COUNT) {
-            if (i !in mSegmentsLeft && i !in mSegmentsTop && i !in mSegmentsRight) {
-                // Beyond the strip
-                mSegments[i * 3] = 0
-                mSegments[i * 3 + 1] = 0
-                mSegments[i * 3 + 2] = 0
-                continue
-            }
-            val offset = zoneOfSegment(i).ordinal * 3
-            mSegments[i * 3] = mZoneColors[offset]
-            mSegments[i * 3 + 1] = mZoneColors[offset + 1]
-            mSegments[i * 3 + 2] = mZoneColors[offset + 2]
-        }
+        if (width <= 0 || height <= 0 || data.size < width * height * 3) return
+        extractSegments(data, width, height)
         for (session in mSessions.values) {
             if (!session.segmentMode) continue
             paintSegments(session)
         }
         mLastSegmentSend = now
+    }
+
+    /**
+     * Colours every segment from its own part of the screen edge: the strip runs
+     * bottom-left up the left side, across the top and down the right side, so the
+     * left segments follow the left edge from bottom to top, the top ones the top
+     * edge from left to right, the right ones the right edge from top to bottom.
+     */
+    private fun extractSegments(data: ByteArray, width: Int, height: Int) {
+        val bandW = (width / 8).coerceAtLeast(1)
+        val bandH = (height / 8).coerceAtLeast(1)
+        val leftCount = mSegmentsLeft.count()
+        val topCount = mSegmentsTop.count()
+        val rightCount = mSegmentsRight.count()
+        for (i in 0 until SEGMENT_COUNT) {
+            val index = i * 3
+            val region: IntArray? = when {
+                i < leftCount -> intArrayOf(
+                    0, height - (i + 1) * height / leftCount,
+                    bandW, height - i * height / leftCount,
+                )
+                i < leftCount + topCount -> {
+                    val k = i - leftCount
+                    intArrayOf(
+                        k * width / topCount, 0,
+                        (k + 1) * width / topCount, bandH,
+                    )
+                }
+                i < leftCount + topCount + rightCount -> {
+                    val k = i - leftCount - topCount
+                    intArrayOf(
+                        width - bandW, k * height / rightCount,
+                        width, (k + 1) * height / rightCount,
+                    )
+                }
+                else -> null
+            }
+            if (region == null) {
+                // Beyond the strip
+                mSegments[index] = 0
+                mSegments[index + 1] = 0
+                mSegments[index + 2] = 0
+                continue
+            }
+            var r = 0L
+            var g = 0L
+            var b = 0L
+            var count = 0L
+            for (y in region[1] until region[3]) {
+                var offset = (y * width + region[0]) * 3
+                for (x in region[0] until region[2]) {
+                    r += data[offset].toInt() and 0xFF
+                    g += data[offset + 1].toInt() and 0xFF
+                    b += data[offset + 2].toInt() and 0xFF
+                    count++
+                    offset += 3
+                }
+            }
+            if (count == 0L) continue
+            mSegments[index] = (r / count).toInt()
+            mSegments[index + 1] = (g / count).toInt()
+            mSegments[index + 2] = (b / count).toInt()
+        }
     }
 
     /**
@@ -282,12 +328,6 @@ class TuyaClient(
             mSegments[i * 3 + 2] = b
         }
         for (session in mSessions.values) paintSegments(session)
-    }
-
-    private fun zoneOfSegment(segment: Int): HomeAssistantZone = when {
-        segment in mSegmentsLeft -> HomeAssistantZone.LEFT
-        segment in mSegmentsTop -> HomeAssistantZone.TOP
-        else -> HomeAssistantZone.RIGHT
     }
 
     private fun segmentsOf(zone: HomeAssistantZone): IntRange = when (zone) {
