@@ -122,7 +122,6 @@
     <string name="pref_key_govee_lamps" translatable="false">pref_key_govee_lamps</string>
  <string name="pref_key_tuya_lamps" translatable="false">pref_key_tuya_lamps</string>
  <string name="pref_key_tuya_segments" translatable="false">pref_key_tuya_segments</string>
- <string name="pref_key_tuya_brightness" translatable="false">pref_key_tuya_brightness</string>
  <string name="pref_key_tuya_cloud_id" translatable="false">pref_key_tuya_cloud_id</string>
  <string name="pref_key_tuya_cloud_secret" translatable="false">pref_key_tuya_cloud_secret</string>
  <string name="pref_key_tuya_cloud_region" translatable="false">pref_key_tuya_cloud_region</string>

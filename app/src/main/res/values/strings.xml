@@ -953,7 +953,6 @@
   <string name="tuya_segments_left">Left</string>
   <string name="tuya_segments_top">Top</string>
   <string name="tuya_segments_right">Right</string>
-  <string name="tuya_segments_brightness">Max brightness</string>
   <string name="tuya_segments_no_lamp">Add a light first: the preview needs its address and key.</string>
     <string name="remote_layout_test_unsupported_output">Select an addressable LED output on the TV</string>
     <string name="remote_layout_test_no_device">No USB serial device connected to the TV</string>

@@ -41,8 +41,6 @@ class TuyaClient(
     settings: LampSettings,
     /** Segments per side from the settings (`left,top,right`), used when the lamp does not say. */
     segmentsSpec: String? = null,
-    /** 1..255 ceiling of the segment brightness, for strips without a brightness DP. */
-    private val mMaxBrightness: Int = 255,
 ) : ZoneLampClient(lampsSpec, settings) {
 
     private enum class Version(val id: String) {
@@ -284,9 +282,9 @@ class TuyaClient(
                 }
             }
             if (count == 0L) continue
-            mSegments[index] = ((r / count).toInt() * mMaxBrightness / 255)
-            mSegments[index + 1] = ((g / count).toInt() * mMaxBrightness / 255)
-            mSegments[index + 2] = ((b / count).toInt() * mMaxBrightness / 255)
+            mSegments[index] = (r / count).toInt()
+            mSegments[index + 1] = (g / count).toInt()
+            mSegments[index + 2] = (b / count).toInt()
         }
     }
 

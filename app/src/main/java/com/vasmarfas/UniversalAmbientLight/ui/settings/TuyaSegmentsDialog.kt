@@ -130,13 +130,6 @@ internal fun TuyaSegmentsDialog(
                             focused = if (it) 2 else null
                         }
                     }
-                    SliderPreference(
-                        prefs = prefs,
-                        keyRes = R.string.pref_key_tuya_brightness,
-                        title = stringResource(R.string.tuya_segments_brightness),
-                        range = 8..255,
-                        summaryProvider = { "${it * 100 / 255} %" },
-                    )
                 }
             }
         },
