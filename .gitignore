@@ -15,3 +15,7 @@ google-services.json
 __pycache__/
 /app/full/
 /app/release/
+
+# Signing keys
+*.jks
+*.keystore

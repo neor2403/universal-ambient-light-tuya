@@ -78,16 +78,21 @@ android {
     }
 
     buildTypes {
+        // Firebase is only enabled when a real google-services.json is present: the
+        // placeholder file used for local builds has no valid API key and crashes
+        // the app at startup in release builds.
+        val gsFile = file("google-services.json")
+        val hasDummyFirebase = !gsFile.exists() || gsFile.readText().contains("dummy-local-dev")
+
         getByName("debug") {
-            // Disable Firebase in debug builds with dummy google-services.json,
-            // but keep it enabled when a real one is present (e.g., for testing).
-            val gsFile = file("google-services.json")
-            val hasDummyFirebase = !gsFile.exists() || gsFile.readText().contains("dummy-local-dev")
             manifestPlaceholders["firebaseCrashlyticsEnabled"] = (!hasDummyFirebase).toString()
             manifestPlaceholders["firebaseAnalyticsDeactivated"] = hasDummyFirebase.toString()
             manifestPlaceholders["firebasePerfDeactivated"] = hasDummyFirebase.toString()
         }
         getByName("release") {
+            manifestPlaceholders["firebaseCrashlyticsEnabled"] = (!hasDummyFirebase).toString()
+            manifestPlaceholders["firebaseAnalyticsDeactivated"] = hasDummyFirebase.toString()
+            manifestPlaceholders["firebasePerfDeactivated"] = hasDummyFirebase.toString()
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(
