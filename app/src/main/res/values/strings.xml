@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <resources>
   <string-array name="pref_list_framerate">
+    <item>3 fps</item>
     <item>10 fps</item>
     <item>15 fps</item>
     <item>24 fps</item>

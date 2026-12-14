@@ -51,6 +51,7 @@
     <string name="pref_key_framerate" translatable="false">pref_key_framerate</string>
     <integer name="pref_default_framerate" translatable="false">30</integer>
     <string-array name="pref_list_framerate_values" translatable="false">
+        <item>3</item>
         <item>10</item>
         <item>15</item>
         <item>24</item>
