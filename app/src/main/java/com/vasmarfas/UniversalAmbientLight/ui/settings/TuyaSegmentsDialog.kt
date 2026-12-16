@@ -23,6 +23,9 @@ import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import com.vasmarfas.UniversalAmbientLight.R
 import com.vasmarfas.UniversalAmbientLight.common.network.HomeAssistantLamp
 import com.vasmarfas.UniversalAmbientLight.common.network.TuyaClient
@@ -86,8 +89,35 @@ internal fun TuyaSegmentsDialog(
         it.size == 3 && it.all { count -> count >= 0 } && it.sum() <= 20
     }?.toIntArray()
 
+    val lifecycleOwner = LocalLifecycleOwner.current
+    var resumed by remember {
+        mutableStateOf(
+            lifecycleOwner.lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)
+        )
+    }
+    DisposableEffect(lifecycleOwner) {
+        val observer = LifecycleEventObserver { _, _ ->
+            resumed = lifecycleOwner.lifecycle.currentState
+                .isAtLeast(Lifecycle.State.RESUMED)
+        }
+        lifecycleOwner.lifecycle.addObserver(observer)
+        onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
+    }
+
+    // Tant que le dialogue est réellement à l'écran, on renouvelle le verrou de
+    // l'aperçu : s'il disparaît sans être disposé (app en arrière-plan), le verrou
+    // expire seul et l'ambilight reprend la main au lieu de rester figé.
+    LaunchedEffect(resumed) {
+        if (!resumed) return@LaunchedEffect
+        while (true) {
+            TuyaClient.previewActive = true
+            delay(1000)
+        }
+    }
+
     // Aperçu en direct : l'ambilight est mis en pause, puis la bande suit la saisie
-    LaunchedEffect(distribution?.joinToString(","), lamp, focused) {
+    LaunchedEffect(distribution?.joinToString(","), lamp, focused, resumed) {
+        if (!resumed) return@LaunchedEffect
         val target = lamp ?: return@LaunchedEffect
         val dist = distribution ?: return@LaunchedEffect
         TuyaClient.previewActive = true

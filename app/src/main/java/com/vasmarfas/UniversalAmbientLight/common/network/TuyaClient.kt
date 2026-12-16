@@ -295,10 +295,13 @@ class TuyaClient(
     @Throws(IOException::class)
     private fun paintSegments(session: Session) {
         // Some firmwares ignore a segment with value 0 and keep its old colour: a
-        // fully black frame turns the whole strip off, and single dark segments go
-        // to the lowest brightness instead of 0.
+        // fully black frame turns the whole strip off. Segments beyond the configured
+        // sides are sent as zeros so the controller turns them off (the strip is
+        // longer than the TV).
+        val active = (mSegmentsLeft.count() + mSegmentsTop.count() + mSegmentsRight.count())
+            .coerceIn(1, SEGMENT_COUNT)
         var lit = false
-        for (i in 0 until SEGMENT_COUNT) {
+        for (i in 0 until active) {
             if (mSegments[i * 3] + mSegments[i * 3 + 1] + mSegments[i * 3 + 2] > 0) {
                 lit = true
                 break
@@ -312,6 +315,10 @@ class TuyaClient(
         payload[1] = SEGMENT_COMMAND_COMBINATION.toByte()
         payload[3] = SEGMENT_COUNT.toByte()
         for (i in 0 until SEGMENT_COUNT) {
+            // The strip can be longer than the TV: segments beyond the configured
+            // sides are sent as pure zeros, which the controller turns off. They
+            // cannot be simply left out (they light up at power on and stay lit).
+            if (i >= active) continue
             hsvBytes(
                 mSegments[i * 3], mSegments[i * 3 + 1], mSegments[i * 3 + 2]
             ).copyInto(payload, SEGMENT_HEADER_SIZE + i * 6)
@@ -628,6 +635,9 @@ class TuyaClient(
         private const val SEGMENT_COMMAND_COMBINATION = 3
         private const val SEGMENT_INTERVAL_MS = 500L
 
+        /** How long a calibration preview holds the strip without being renewed. */
+        private const val PREVIEW_HOLD_MS = 2500L
+
         /** Under this value the strip shows pink instead of dim colours, so it is turned off. */
         private const val DIM_OFF_LEVEL = 120
 
@@ -690,10 +700,20 @@ class TuyaClient(
 
         /**
          * Set while the calibration dialog shows its preview: the running output then
-         * stops painting so the preview is not overwritten twice a second.
+         * stops painting so the preview is not overwritten twice a second. The hold
+         * expires on its own, so a dialog that disappears without disposing it (app
+         * sent to the background, process kept alive) never freezes the strip on the
+         * preview.
          */
         @Volatile
-        var previewActive = false
+        private var mPreviewUntil = 0L
+
+        var previewActive: Boolean
+            get() = SystemClock.elapsedRealtime() < mPreviewUntil
+            set(value) {
+                mPreviewUntil =
+                    if (value) SystemClock.elapsedRealtime() + PREVIEW_HOLD_MS else 0L
+            }
 
         private val DEFAULT_LAMP_SETTINGS = LampSettings(
             updateIntervalMs = 500,
