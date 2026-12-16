@@ -170,7 +170,8 @@ class TuyaClient(
         for (lamp in lamps) {
             val session = mSessions[lamp.entityId] ?: continue
             if (session.segmentMode) {
-                // Effects and single colours light every segment
+                // Effects and single colours light every configured segment (segments
+                // beyond the configured sides stay off in paintSegments)
                 val factor = if (brightness != null) brightness / 255.0 else 1.0
                 for (i in 0 until SEGMENT_COUNT) {
                     mSegments[i * 3] = (r * factor).toInt()
@@ -281,7 +282,12 @@ class TuyaClient(
                     offset += 3
                 }
             }
-            if (count == 0L) continue
+            if (count == 0L) {
+                mSegments[index] = 0
+                mSegments[index + 1] = 0
+                mSegments[index + 2] = 0
+                continue
+            }
             mSegments[index] = (r / count).toInt()
             mSegments[index + 1] = (g / count).toInt()
             mSegments[index + 2] = (b / count).toInt()
@@ -294,15 +300,16 @@ class TuyaClient(
      */
     @Throws(IOException::class)
     private fun paintSegments(session: Session) {
-        // Some firmwares ignore a segment with value 0 and keep its old colour: a
-        // fully black frame turns the whole strip off. Segments beyond the configured
-        // sides are sent as zeros so the controller turns them off (the strip is
-        // longer than the TV).
+        // A fully black (or below-dead-band) frame turns the whole strip off.
+        // Segments beyond the configured sides are sent as zeros so the controller
+        // turns them off (the strip is longer than the TV).
         val active = (mSegmentsLeft.count() + mSegmentsTop.count() + mSegmentsRight.count())
             .coerceIn(1, SEGMENT_COUNT)
         var lit = false
         for (i in 0 until active) {
-            if (mSegments[i * 3] + mSegments[i * 3 + 1] + mSegments[i * 3 + 2] > 0) {
+            val base = i * 3
+            val peak = maxOf(mSegments[base], mSegments[base + 1], mSegments[base + 2])
+            if (peak * 1000 / 255 >= DIM_OFF_LEVEL) {
                 lit = true
                 break
             }
@@ -554,7 +561,8 @@ class TuyaClient(
 
     /**
      * `segments[:gauche,haut,droite]` - the number of segments per side, in strip order.
-     * The default 6,8,5 is the Eurodomest HDMI sync box strip (20 segments, no bottom).
+     * Without `:gauche,haut,droite` the settings distribution applies, then the
+     * default 6,8,4 is used for lamps that do not say.
      */
     @Throws(IOException::class)
     private fun parseDistribution(value: String): IntArray {
@@ -735,9 +743,13 @@ class TuyaClient(
         @Throws(IOException::class)
         fun preview(lampEntityId: String, distribution: IntArray, focused: Int? = null) {
             val fields = lampEntityId.split(SEPARATOR)
-            if (fields.size < 3) return
+            if (fields.size < 3 || distribution.size != 3) return
             val version = fields.getOrNull(3)?.trim()?.takeIf { it.startsWith("3.") } ?: "3.3"
-            val spec = "${fields[0].trim()}|${fields[1].trim()}|${fields[2].trim()}|$version|segments"
+            // Carry the distribution being previewed in the spec, so the client's
+            // side ranges (and the number of segments it addresses) match it instead
+            // of falling back to the default 6/8/4.
+            val spec = "${fields[0].trim()}|${fields[1].trim()}|${fields[2].trim()}|$version" +
+                    "|segments:${distribution.joinToString(",")}"
             val client = TuyaClient("$spec\tAVERAGE\tpreview", DEFAULT_LAMP_SETTINGS)
             try {
                 client.paintSides(distribution, focused)
@@ -890,12 +902,14 @@ class TuyaClient(
         private fun hsvBytes(r: Int, g: Int, b: Int): ByteArray {
             val (h, s, rawV) = rgbToHsv(r, g, b)
             // Cheap strips drift to pink at very low levels before turning off:
-            // below the dead band the segment is simply off.
-            val v = if (rawV < DIM_OFF_LEVEL) 1 else rawV
+            // below the dead band the segment is all zeros, which the controller
+            // turns off (V=1 would be shown as the hue at full brightness on
+            // firmwares that ignore V).
+            if (rawV < DIM_OFF_LEVEL) return ByteArray(6)
             return byteArrayOf(
                 (h shr 8).toByte(), h.toByte(),
                 (s shr 8).toByte(), s.toByte(),
-                (v shr 8).toByte(), v.toByte(),
+                (rawV shr 8).toByte(), rawV.toByte(),
             )
         }
     }
