@@ -774,6 +774,15 @@
   <string name="tuya_segments_top">Haut</string>
   <string name="tuya_segments_right">Droite</string>
   <string name="tuya_segments_no_lamp">Ajoutez d’abord une lampe : l’aperçu a besoin de son adresse et de sa clé.</string>
+  <string name="update_title">Mise à jour disponible</string>
+  <string name="update_available">La version %1$s est disponible (vous avez la %2$s). La télécharger et l’installer maintenant ?</string>
+  <string name="update_downloading">Téléchargement de la version %1$s…</string>
+  <string name="update_downloading_button">Téléchargement…</string>
+  <string name="update_install">Télécharger et installer</string>
+  <string name="update_later">Plus tard</string>
+  <string name="update_failed">Impossible de télécharger la version %1$s.</string>
+  <string name="update_allow_install">Autorisez les installations depuis cette application, puis touchez « Télécharger et installer » à nouveau.</string>
+  <string name="update_install_failed">Impossible d’ouvrir l’installateur : %1$s</string>
   <string name="remote_layout_test_unsupported_output">Sélectionnez une sortie LED adressable sur la TV</string>
   <string name="remote_layout_test_no_device">Aucun appareil série USB connecté à la TV</string>
   <string name="remote_layout_test_start_failed">Impossible de lancer le test de disposition sur la TV</string>

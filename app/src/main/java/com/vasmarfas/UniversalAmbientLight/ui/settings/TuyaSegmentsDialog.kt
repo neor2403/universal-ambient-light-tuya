@@ -86,7 +86,7 @@ internal fun TuyaSegmentsDialog(
 
     val counts = listOf(left, top, right).mapNotNull { it.toIntOrNull() }
     val distribution = counts.takeIf {
-        it.size == 3 && it.all { count -> count >= 0 } && it.sum() <= 20
+        it.size == 3 && it.all { count -> count >= 1 } && it.sum() <= 20
     }?.toIntArray()
 
     val lifecycleOwner = LocalLifecycleOwner.current

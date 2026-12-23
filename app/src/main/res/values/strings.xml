@@ -955,6 +955,15 @@
   <string name="tuya_segments_top">Top</string>
   <string name="tuya_segments_right">Right</string>
   <string name="tuya_segments_no_lamp">Add a light first: the preview needs its address and key.</string>
+  <string name="update_title">Update available</string>
+  <string name="update_available">Version %1$s is available (you have %2$s). Download and install it now?</string>
+  <string name="update_downloading">Downloading version %1$s…</string>
+  <string name="update_downloading_button">Downloading…</string>
+  <string name="update_install">Download and install</string>
+  <string name="update_later">Later</string>
+  <string name="update_failed">Could not download version %1$s.</string>
+  <string name="update_allow_install">Allow installs from this app, then tap Download and install again.</string>
+  <string name="update_install_failed">Could not open the installer: %1$s</string>
     <string name="remote_layout_test_unsupported_output">Select an addressable LED output on the TV</string>
     <string name="remote_layout_test_no_device">No USB serial device connected to the TV</string>
     <string name="remote_layout_test_start_failed">Could not start LED layout test on the TV</string>

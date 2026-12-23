@@ -33,6 +33,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
+import androidx.core.content.FileProvider
 import androidx.core.content.edit
 import androidx.navigation.compose.rememberNavController
 import com.google.android.play.core.appupdate.AppUpdateManager
@@ -49,6 +50,7 @@ import com.vasmarfas.UniversalAmbientLight.common.remote.RemoteControlService
 import com.vasmarfas.UniversalAmbientLight.common.remote.RemoteProtocol
 import com.vasmarfas.UniversalAmbientLight.common.remote.RemoteSession
 import com.vasmarfas.UniversalAmbientLight.common.util.AnalyticsHelper
+import com.vasmarfas.UniversalAmbientLight.common.util.AppUpdater
 import com.vasmarfas.UniversalAmbientLight.common.util.LocaleHelper
 import com.vasmarfas.UniversalAmbientLight.common.util.LocalNetworkAccess
 import com.vasmarfas.UniversalAmbientLight.common.util.openAccessibilitySettings
@@ -63,6 +65,7 @@ import com.vasmarfas.UniversalAmbientLight.ui.remote.LocalRemote
 import com.vasmarfas.UniversalAmbientLight.ui.remote.rememberRemoteSnapshot
 import com.vasmarfas.UniversalAmbientLight.ui.theme.AppTheme
 import org.json.JSONObject
+import java.io.File
 
 class MainActivity : ComponentActivity() {
 
@@ -100,6 +103,11 @@ class MainActivity : ComponentActivity() {
     private var mOverlayRequested = false
     private var mTclWarningShown = false
     private lateinit var appUpdateManager: AppUpdateManager
+    // Mise à jour GitHub (variante sideload uniquement) : proposition affichée,
+    // téléchargement en cours, et fichier APK prêt à installer
+    private var mGithubUpdate by mutableStateOf<AppUpdater.Update?>(null)
+    private var mUpdateBusy by mutableStateOf(false)
+    private var mUpdateError by mutableStateOf<String?>(null)
     private var mSessionStartTime: Long? = null
     private var mSessionEverConnected: Boolean = false
     private var mSessionMethod: String? = null
@@ -287,6 +295,53 @@ class MainActivity : ComponentActivity() {
                             dismissButton = {
                                 TextButton(onClick = { mSetupRequiredMessage = null }) {
                                     Text(stringResource(R.string.setup_required_cancel))
+                                }
+                            }
+                        )
+                    }
+
+                    mGithubUpdate?.let { update ->
+                        AlertDialog(
+                            onDismissRequest = {
+                                dismissGithubUpdate(update.versionName)
+                            },
+                            title = { Text(stringResource(R.string.update_title)) },
+                            text = {
+                                Text(
+                                    when {
+                                        mUpdateBusy -> stringResource(
+                                            R.string.update_downloading, update.versionName
+                                        )
+                                        mUpdateError != null -> stringResource(
+                                            R.string.update_failed, update.versionName
+                                        ) + "\n\n" + mUpdateError
+                                        else -> stringResource(
+                                            R.string.update_available,
+                                            update.versionName,
+                                            BuildConfig.VERSION_NAME
+                                        )
+                                    }
+                                )
+                            },
+                            confirmButton = {
+                                TextButton(
+                                    enabled = !mUpdateBusy,
+                                    onClick = { installGithubUpdate(update) }
+                                ) {
+                                    Text(
+                                        stringResource(
+                                            if (mUpdateBusy) {
+                                                R.string.update_downloading_button
+                                            } else {
+                                                R.string.update_install
+                                            }
+                                        )
+                                    )
+                                }
+                            },
+                            dismissButton = {
+                                TextButton(onClick = { dismissGithubUpdate(update.versionName) }) {
+                                    Text(stringResource(R.string.update_later))
                                 }
                             }
                         )
@@ -920,6 +975,117 @@ class MainActivity : ComponentActivity() {
                 }
             }
         }
+        // Variante sideload uniquement (HAS_ACCESSIBILITY = variante "full") :
+        // les boîtiers sont hors Play Store, la vérification Play Core ci-dessus
+        // n'y trouve jamais rien. On interroge les GitHub Releases du dépôt,
+        // au plus toutes les 12 h, et on ne propose que les versions rejetées
+        // explicitement par l'utilisateur (« Plus tard ») sont ignorées.
+        if (BuildConfig.HAS_ACCESSIBILITY) {
+            Thread { checkGithubUpdate() }.start()
+        }
+    }
+
+    /** Vérification GitHub en arrière-plan ; le résultat remonte sur l'UI. */
+    private fun checkGithubUpdate() {
+        try {
+            val prefs = Preferences.defaultSharedPreferences(this)
+            val now = System.currentTimeMillis()
+            val lastCheck = prefs.getLong(PREF_GITHUB_UPDATE_CHECKED_AT, 0L)
+            if (now - lastCheck < AppUpdater.CHECK_INTERVAL_MS) return
+            prefs.edit { putLong(PREF_GITHUB_UPDATE_CHECKED_AT, now) }
+
+            val currentCode = AppUpdater.versionCodeOf(BuildConfig.VERSION_NAME)
+            val update = AppUpdater.fetchUpdate(currentCode) ?: return
+            val dismissed = prefs.getString(PREF_GITHUB_UPDATE_DISMISSED, null)
+            if (dismissed == update.versionName) return
+
+            runOnUiThread {
+                if (!isFinishing && !isDestroyed) {
+                    mUpdateError = null
+                    mGithubUpdate = update
+                }
+            }
+        } catch (e: Exception) {
+            // Réseau indisponible, réponse inattendue : on réessaiera au prochain passage.
+            Log.w(TAG, "GitHub update check failed: ${e.message}")
+        }
+    }
+
+    private fun dismissGithubUpdate(versionName: String) {
+        Preferences.defaultSharedPreferences(this).edit {
+            putString(PREF_GITHUB_UPDATE_DISMISSED, versionName)
+        }
+        mGithubUpdate = null
+        mUpdateError = null
+    }
+
+    /** Télécharge l'APK en arrière-plan puis ouvre l'installateur système. */
+    private fun installGithubUpdate(update: AppUpdater.Update) {
+        if (mUpdateBusy) return
+        mUpdateBusy = true
+        mUpdateError = null
+        Thread {
+            var apk: File? = null
+            var error: String? = null
+            try {
+                val file = File(cacheDir, "update-${update.versionName}.apk")
+                val size = AppUpdater.download(update.apkUrl, file)
+                if (size <= 0L || !file.exists()) {
+                    error = "Fichier APK vide ou absent"
+                } else {
+                    apk = file
+                }
+            } catch (e: Exception) {
+                error = e.message ?: e.javaClass.simpleName
+            }
+            runOnUiThread {
+                mUpdateBusy = false
+                if (isFinishing || isDestroyed) return@runOnUiThread
+                val file = apk
+                if (file == null) {
+                    mUpdateError = error ?: "Téléchargement impossible"
+                    return@runOnUiThread
+                }
+                mGithubUpdate = null
+                openInstaller(file)
+            }
+        }.start()
+    }
+
+    private fun openInstaller(apk: File) {
+        try {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O &&
+                !packageManager.canRequestPackageInstalls()
+            ) {
+                // Android exige l'autorisation d'installer pour cette source :
+                // on ouvre le réglage système, l'utilisateur l'active puis revient.
+                val settings = Intent(
+                    android.provider.Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES,
+                    android.net.Uri.parse("package:$packageName")
+                ).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                startActivity(settings)
+                Toast.makeText(
+                    this, getString(R.string.update_allow_install), Toast.LENGTH_LONG
+                ).show()
+                return
+            }
+            val uri = FileProvider.getUriForFile(this, "$packageName.fileprovider", apk)
+            val intent = Intent(Intent.ACTION_VIEW).apply {
+                setDataAndType(uri, "application/vnd.android.package-archive")
+                addFlags(
+                    Intent.FLAG_ACTIVITY_NEW_TASK or
+                        Intent.FLAG_GRANT_READ_URI_PERMISSION
+                )
+            }
+            startActivity(intent)
+        } catch (e: Exception) {
+            Log.e(TAG, "Failed to open installer", e)
+            Toast.makeText(
+                this,
+                getString(R.string.update_install_failed, e.message ?: ""),
+                Toast.LENGTH_LONG
+            ).show()
+        }
     }
 
     private fun isServiceRunning(): Boolean = ScreenGrabberService.sInstanceRunning
@@ -932,6 +1098,8 @@ class MainActivity : ComponentActivity() {
         private const val REQUEST_CAMERA_PERMISSION = 5
         private const val TAG = "MainActivity"
         private const val PREF_NOTIF_PERMISSION_ASKED = "notif_permission_asked"
+        private const val PREF_GITHUB_UPDATE_CHECKED_AT = "github_update_checked_at"
+        private const val PREF_GITHUB_UPDATE_DISMISSED = "github_update_dismissed_version"
         private const val STATE_LOCAL_START_PENDING = "local_start_pending"
         private const val STATE_LOCAL_START_DISPATCHED = "local_start_dispatched"
         private const val REMOTE_PENDING_TIMEOUT_MS = 45_000L

@@ -68,6 +68,9 @@ class TuyaClient(
         var output: OutputStream? = null
         var sequence = 1
 
+        /** Last DP 61 payload sent (null = unknown / strip known off). */
+        var lastSegments: String? = null
+
         /** Key of the current session: localKey until the 3.4/3.5 handshake. */
         var sessionKey: ByteArray = localKey
         var localNonce: ByteArray = ByteArray(0)
@@ -118,13 +121,24 @@ class TuyaClient(
     @Throws(IOException::class)
     private fun connect(session: Session) {
         val socket = Socket()
-        socket.connect(InetSocketAddress(session.host, PORT), CONNECT_TIMEOUT_MS)
-        socket.soTimeout = READ_TIMEOUT_MS
-        session.socket = socket
-        session.input = socket.getInputStream()
-        session.output = socket.getOutputStream()
-        session.sessionKey = session.localKey
-        if (session.version != Version.V33) negotiate(session)
+        try {
+            socket.connect(InetSocketAddress(session.host, PORT), CONNECT_TIMEOUT_MS)
+            socket.soTimeout = READ_TIMEOUT_MS
+            session.socket = socket
+            session.input = socket.getInputStream()
+            session.output = socket.getOutputStream()
+            session.sequence = 1
+            session.lastSegments = null
+            session.sessionKey = session.localKey
+            if (session.version != Version.V33) negotiate(session)
+        } catch (e: Exception) {
+            // A half-open socket must not leak (or keep being reported open).
+            runCatching { socket.close() }
+            session.socket = null
+            session.input = null
+            session.output = null
+            throw e
+        }
     }
 
     /** Session key handshake of 3.4/3.5, as tinytuya does it. */
@@ -208,8 +222,11 @@ class TuyaClient(
     }
 
     override fun setImage(data: ByteArray, width: Int, height: Int, priority: Int, duration_ms: Int) {
-        // The calibration dialog holds the strip while it shows its preview
-        if (previewActive) return
+        // The calibration dialog holds the strip while it shows its preview.
+        // A paused (standby) output paints nothing either: super.setImage checks
+        // that, but the segment path below would bypass it and keep the firmware
+        // busy while the TV sleeps.
+        if (previewActive || isPaused) return
         if (mSessions.values.none { it.segmentMode }) {
             super.setImage(data, width, height, priority, duration_ms)
             return
@@ -315,7 +332,12 @@ class TuyaClient(
             }
         }
         if (!lit) {
-            sendDps(session, JSONObject().put(DP_SWITCH, false))
+            // Once off, stay off: repeating DP 20=false on every frame (~2/s)
+            // only wears the firmware. A new connection always starts unknown.
+            if (session.lastSegments != null) {
+                sendDps(session, JSONObject().put(DP_SWITCH, false))
+                session.lastSegments = null
+            }
             return
         }
         val payload = ByteArray(SEGMENT_HEADER_SIZE + SEGMENT_COUNT * 6)
@@ -331,6 +353,8 @@ class TuyaClient(
             ).copyInto(payload, SEGMENT_HEADER_SIZE + i * 6)
         }
         val value = java.util.Base64.getEncoder().encodeToString(payload)
+        if (value == session.lastSegments) return
+        session.lastSegments = value
         sendDps(
             session,
             JSONObject()
@@ -453,6 +477,9 @@ class TuyaClient(
         header.int // sequence
         val command = header.int
         val length = header.int
+        if (length < 0 || length > MAX_FRAME_SIZE) {
+            throw IOException("Tuya frame length out of range: $length")
+        }
         val rest = readFully(input, length)
         val endSize = if (session.version == Version.V34) HMAC_SIZE else CRC_SIZE
         // rest = return code + payload + end + suffix
@@ -478,6 +505,9 @@ class TuyaClient(
         buffer.int // sequence
         val command = buffer.int
         val length = buffer.int
+        if (length < 0 || length > MAX_FRAME_SIZE) {
+            throw IOException("Tuya frame length out of range: $length")
+        }
         // IV 12 + ciphertext + tag 16 + suffix 4
         val rest = readFully(input, length + 4)
         val sealedSize = rest.size - GCM_IV_SIZE - SUFFIX_SIZE
@@ -512,6 +542,9 @@ class TuyaClient(
 
     @Throws(IOException::class)
     private fun readFully(input: InputStream, size: Int): ByteArray {
+        if (size < 0 || size > MAX_FRAME_SIZE + RETCODE_SIZE + HMAC_SIZE + SUFFIX_SIZE) {
+            throw IOException("Tuya read size out of range: $size")
+        }
         val data = ByteArray(size)
         var read = 0
         while (read < size) {
@@ -567,9 +600,9 @@ class TuyaClient(
     @Throws(IOException::class)
     private fun parseDistribution(value: String): IntArray {
         val counts = value.split(',').mapNotNull { it.trim().toIntOrNull() }
-        if (counts.size != 3 || counts.any { it < 0 } || counts.sum() > SEGMENT_COUNT) {
+        if (counts.size != 3 || counts.any { it < 1 } || counts.sum() > SEGMENT_COUNT) {
             throw IOException(
-                "Segments per side must be left,top,right and fit $SEGMENT_COUNT: $value"
+                "Segments per side must be left,top,right (each >= 1, sum <= $SEGMENT_COUNT): $value"
             )
         }
         return counts.toIntArray()
@@ -606,6 +639,9 @@ class TuyaClient(
         private const val VERSION_HEADER_SIZE = 15
         private const val CONNECT_TIMEOUT_MS = 3000
         private const val READ_TIMEOUT_MS = 500
+
+        /** Largest frame accepted; a corrupt length must not allocate gigantic buffers. */
+        private const val MAX_FRAME_SIZE = 1_048_576
 
         private const val COMMAND_NEG_START = 3
         private const val COMMAND_NEG_RESP = 4

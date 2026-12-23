@@ -78,6 +78,9 @@ abstract class ZoneLampClient(
 
     override fun isConnected(): Boolean = mConnected
 
+    /** True while sending is paused (standby); subclasses must honour it too. */
+    protected val isPaused: Boolean get() = mPaused
+
     override fun pauseSending() {
         mPaused = true
     }
