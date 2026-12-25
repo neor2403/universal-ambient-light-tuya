@@ -223,6 +223,9 @@ class ScreenGrabberService : Service() {
             if (Preferences(this@ScreenGrabberService).getBoolean(R.string.pref_key_standby_keepalive)) return
             val standby = mStandby ?: return
             if (!standby.isScreenOff()) return
+            // The screen-off handler may have been missed (reconnect / service restart
+            // while already in standby). Clear once so the strip does not stay lit.
+            forEachOutput { it.receiver.clear() }
             standby.schedulePause()
         }
 

@@ -68,8 +68,11 @@ class TuyaClient(
         var output: OutputStream? = null
         var sequence = 1
 
-        /** Last DP 61 payload sent (null = unknown / strip known off). */
+        /** Last DP 61 payload sent (null = no segments sent since last off/unknown). */
         var lastSegments: String? = null
+
+        /** True once we have actually sent a switch-off in this session. */
+        var offSent: Boolean = false
 
         /** Key of the current session: localKey until the 3.4/3.5 handshake. */
         var sessionKey: ByteArray = localKey
@@ -129,6 +132,7 @@ class TuyaClient(
             session.output = socket.getOutputStream()
             session.sequence = 1
             session.lastSegments = null
+            session.offSent = false
             session.sessionKey = session.localKey
             if (session.version != Version.V33) negotiate(session)
         } catch (e: Exception) {
@@ -333,10 +337,12 @@ class TuyaClient(
         }
         if (!lit) {
             // Once off, stay off: repeating DP 20=false on every frame (~2/s)
-            // only wears the firmware. A new connection always starts unknown.
-            if (session.lastSegments != null) {
+            // only wears the firmware. On a fresh/unknown connection (offSent false)
+            // we still send off once: the physical strip may be on at power-on.
+            if (!session.offSent || session.lastSegments != null) {
                 sendDps(session, JSONObject().put(DP_SWITCH, false))
                 session.lastSegments = null
+                session.offSent = true
             }
             return
         }
@@ -355,6 +361,7 @@ class TuyaClient(
         val value = java.util.Base64.getEncoder().encodeToString(payload)
         if (value == session.lastSegments) return
         session.lastSegments = value
+        session.offSent = false
         sendDps(
             session,
             JSONObject()
