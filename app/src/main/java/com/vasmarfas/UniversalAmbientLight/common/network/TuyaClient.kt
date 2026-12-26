@@ -774,7 +774,8 @@ class TuyaClient(
             brightnessMax = 255,
             darkOffEnabled = false,
             darkThreshold = 10,
-            turnOffLights = false,
+            // An ambilight strip must go dark on standby/clear (not hold last color).
+            turnOffLights = true,
         )
 
         /**
