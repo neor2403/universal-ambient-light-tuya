@@ -102,9 +102,23 @@ abstract class ZoneLampClient(
     override fun clear(priority: Int) {
         if (mSettings.turnOffLights) {
             if (mLightsOff) return
-            turnOffAll()
-            mLightsOff = true
-            mPolicy.reset()
+            // Best effort: retry off a few times on a flaky connection. Only mark as
+            // off when the command actually went through so a failed standby attempt
+            // is retried by the next clear instead of being silently lost.
+            var ok = false
+            for (attempt in 0 until 3) {
+                ok = turnOffAll()
+                if (ok) break
+                try { Thread.sleep(150) } catch (_: InterruptedException) { break }
+            }
+            if (ok) {
+                mLightsOff = true
+                mPolicy.reset()
+            } else {
+                // Allow future clear() calls to retry.
+                mConnected = true
+                mFailures = 0
+            }
         } else if (mConnected && !mPaused) {
             for (update in mPolicy.hold(mLampsByZone.keys)) {
                 val lamps = mLampsByZone[update.zone] ?: continue
@@ -166,22 +180,24 @@ abstract class ZoneLampClient(
         }
     }
 
-    private fun turnOffAll() {
-        guarded { sendOff(mLampsByZone.values.flatten()) }
+    private fun turnOffAll(): Boolean {
+        return guarded { sendOff(mLampsByZone.values.flatten()) }
     }
 
     /**
      * Один сбой - не повод хоронить соединение: лампа могла на миг выпасть из Wi-Fi.
      * После нескольких подряд клиент объявляется отключённым, и поток вывода пересоздаёт его.
      */
-    private fun guarded(block: () -> Unit) {
-        try {
+    private fun guarded(block: () -> Unit): Boolean {
+        return try {
             block()
             mFailures = 0
+            true
         } catch (e: IOException) {
             mFailures++
             Log.w(TAG, "${javaClass.simpleName} command failed ($mFailures/$MAX_FAILURES): ${e.message}")
             if (mFailures >= MAX_FAILURES) mConnected = false
+            false
         }
     }
 
