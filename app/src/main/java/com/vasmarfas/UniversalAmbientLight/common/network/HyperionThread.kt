@@ -177,7 +177,10 @@ class HyperionThread(
             // Отложенные кадры иначе дошли бы после чёрного и зажгли ленту снова
             mDelayLine.clear()
             val client = mClient.get()
-            if (client != null && client.isConnected()) {
+            // Attempt the clear even when the client thinks it is disconnected:
+            // turning the lights off at standby is exactly when the connection
+            // may be half-dead, and clients that can reconnect should get the chance.
+            if (client != null) {
                 try {
                     // Под тем же замком, что и setImage: у Hyperion это один TCP-поток, и
                     // clear() из потока гашения вперемешку с кадром из executor'а дал бы

@@ -211,6 +211,9 @@ class TuyaClient(
     override fun sendOff(lamps: List<HomeAssistantLamp>) {
         for (lamp in lamps) {
             val session = mSessions[lamp.entityId] ?: continue
+            // The strip firmware drops TCP sessions regularly: an explicit off must
+            // reconnect first and be confirmed, not written into a dead socket.
+            ensureConnected(session)
             if (session.segmentMode) {
                 for (i in 0 until SEGMENT_COUNT) {
                     if (i !in segmentsOf(lamp.zone)) continue
@@ -218,10 +221,17 @@ class TuyaClient(
                     mSegments[i * 3 + 1] = 0
                     mSegments[i * 3 + 2] = 0
                 }
+                // Explicit clear (standby/disconnect): always really send.
+                session.offSent = false
                 paintSegments(session)
                 continue
             }
-            sendDps(session, JSONObject().put(DP_SWITCH, false))
+            try {
+                sendDps(session, JSONObject().put(DP_SWITCH, false), requireResponse = true)
+            } catch (e: IOException) {
+                invalidateSession(session)
+                throw e
+            }
         }
     }
 
@@ -340,7 +350,12 @@ class TuyaClient(
             // only wears the firmware. On a fresh/unknown connection (offSent false)
             // we still send off once: the physical strip may be on at power-on.
             if (!session.offSent || session.lastSegments != null) {
-                sendDps(session, JSONObject().put(DP_SWITCH, false))
+                try {
+                    sendDps(session, JSONObject().put(DP_SWITCH, false), requireResponse = true)
+                } catch (e: IOException) {
+                    invalidateSession(session)
+                    throw e
+                }
                 session.lastSegments = null
                 session.offSent = true
             }
@@ -360,8 +375,6 @@ class TuyaClient(
         }
         val value = java.util.Base64.getEncoder().encodeToString(payload)
         if (value == session.lastSegments) return
-        session.lastSegments = value
-        session.offSent = false
         sendDps(
             session,
             JSONObject()
@@ -369,6 +382,8 @@ class TuyaClient(
                 .put(DP_MODE, MODE_COLOUR)
                 .put(DP_SEGMENTS, value)
         )
+        session.lastSegments = value
+        session.offSent = false
     }
 
     /** Paints the sides for the calibration preview: left red, top green, right blue. */
@@ -407,15 +422,39 @@ class TuyaClient(
     }
 
     @Throws(IOException::class)
-    private fun sendDps(session: Session, dps: JSONObject) {
+    private fun sendDps(session: Session, dps: JSONObject, requireResponse: Boolean = false) {
         val json = JSONObject()
             .put("protocol", 5)
             .put("t", System.currentTimeMillis() / 1000)
             .put("data", JSONObject().put("dps", dps))
         send(session, COMMAND_CONTROL, json.toString().toByteArray())
         // The device answers every command; drain the answer so the socket buffer
-        // does not grow. A timeout here is not fatal.
-        runCatching { receive(session) }
+        // does not grow. A timeout here is not fatal. On a critical command (off)
+        // a non-timeout receive error means the write went into a dead session:
+        // surface it so the caller can reconnect and really deliver the command.
+        val drained = runCatching { receive(session) }
+        if (requireResponse) {
+            val error = drained.exceptionOrNull()
+            if (error != null && error !is SocketTimeoutException) {
+                throw (error as? IOException) ?: IOException(error)
+            }
+        }
+    }
+
+    /** Reconnects a session whose socket is gone (critical commands must not be lost). */
+    @Throws(IOException::class)
+    private fun ensureConnected(session: Session) {
+        if (session.socket == null || session.output == null) connect(session)
+    }
+
+    /** Forgets a dead session so the next attempt reconnects instead of reusing it. */
+    private fun invalidateSession(session: Session) {
+        runCatching { session.socket?.close() }
+        session.socket = null
+        session.input = null
+        session.output = null
+        session.lastSegments = null
+        session.offSent = false
     }
 
     // ---------------------------------------------------------------- framing
